@@ -1,1 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventory | Lake Travis DECA Cart</title>
+  <style>
+    :root {
+      --navy: #0f2a4a;
+      --blue: #1d5fd6;
+      --blue-dark: #16468f;
+      --bg: #f5f7fa;
+      --border: #e3e7ee;
+      --text: #1a2436;
+      --muted: #5b6675;
+      --error: #c0362c;
+      --success: #1d7a46;
+      --success-bg: #e8f6ee;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+    }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: #fff;
+      line-height: 1.5;
+    }
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; cursor: pointer; }
+    .hidden { display: none !important; }
+
+    /* ---------- Header (Exact match to index.html) ---------- */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 48px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      background: #fff;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--navy);
+      letter-spacing: .02em;
+    }
+    .logo-deca {
+      display: inline-flex;
+      align-items: center;
+      font-weight: 900;
+      letter-spacing: .05em;
+    }
+    .logo-deca .diamond {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      background: var(--blue);
+      transform: rotate(45deg);
+      margin: 0 2px;
+    }
+    nav { display: flex; gap: 36px; }
+    nav a { font-size: .95rem; font-weight: 500; }
+    nav a.active { color: var(--blue); font-weight: 600; }
+    .header-actions { display: flex; align-items: center; gap: 14px; }
+    .cart-btn {
+      background: #eef4ff;
+      color: var(--blue-dark);
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: .9rem;
+      border: 1px solid #d9e6fb;
+      transition: background .15s;
+    }
+    .cart-btn:hover { background: #dfeaff; }
+    .login-btn {
+      padding: 9px 18px;
+      border-radius: 8px;
+      border: 1px solid #d7dbe2;
+      background: #fff;
+      font-weight: 600;
+      font-size: .9rem;
+      color: var(--text);
+    }
+    .login-btn:hover { border-color: var(--blue); }
+
+    /* Profile menu */
+    .profile { position: relative; }
+    .profile-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 1px solid #d7dbe2;
+      border-radius: 999px;
+      padding: 4px 14px 4px 4px;
+      font-weight: 600;
+      font-size: .9rem;
+      color: var(--text);
+    }
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      width: 240px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(15, 42, 74, .12);
+      padding: 8px;
+      z-index: 20;
+    }
+    .menu-head { padding: 10px 12px; border-bottom: 1px solid var(--border); margin-bottom: 6px; }
+    .menu-head strong { display: block; font-size: .92rem; color: var(--navy); }
+    .menu-head span { font-size: .8rem; color: var(--muted); word-break: break-all; }
+    .menu a, .menu button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 9px 12px;
+      border: none;
+      background: none;
+      border-radius: 8px;
+      font-size: .9rem;
+      color: var(--text);
+    }
+    .menu a:hover, .menu button:hover { background: var(--bg); }
+
+    /* ---------- Inventory Page Hero ---------- */
+    .inv-hero {
+      background: var(--bg);
+      padding: 56px 48px 48px;
+      border-bottom: 1px solid var(--border);
+    }
+    .inv-hero-inner {
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+    .eyebrow {
+      display: inline-block;
+      background: #e7edf7;
+      color: var(--navy);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+    }
+    .inv-hero h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .inv-hero p {
+      color: var(--muted);
+      font-size: 1.02rem;
+      max-width: 58ch;
+    }
+
+    /* ---------- Controls Bar ---------- */
+    .controls-wrap {
+      max-width: 1300px;
+      margin: 36px auto 28px;
+      padding: 0 48px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: .88rem;
+      transition: all .15s;
+    }
+    .tab-btn:hover { border-color: var(--blue); color: var(--navy); }
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .search-sort {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .search-input {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      font-size: .9rem;
+      min-width: 240px;
+      color: var(--text);
+    }
+    .sort-select {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      font-size: .9rem;
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    /* ---------- Inventory Grid ---------- */
+    .inv-section {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 48px 80px;
+    }
+    .results-meta {
+      font-size: .88rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 24px;
+    }
+    .product-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(15, 42, 74, .08);
+    }
+    .product-thumb {
+      height: 170px;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.4rem;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+    }
+    .cat-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: .72rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .stock-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: .72rem;
+      font-weight: 700;
+    }
+    .stock-in { background: var(--success-bg); color: var(--success); }
+    .stock-low { background: var(--warn-bg); color: var(--warn); }
+    .stock-out { background: #fdf1f0; color: var(--error); }
+
+    .product-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .product-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .product-desc {
+      font-size: .86rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+      flex: 1;
+    }
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .price {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .add-btn {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: .86rem;
+      font-weight: 600;
+      transition: background .15s;
+    }
+    .add-btn:hover:not(:disabled) { background: var(--blue-dark); }
+    .add-btn:disabled {
+      background: #d7dbe2;
+      color: var(--muted);
+      cursor: not-allowed;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+    }
+
+    /* ---------- Cart Modal Styles ---------- */
+    .cart-modal {
+      max-width: 480px !important;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .cart-items-list {
+      max-height: 320px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-right: 4px;
+    }
+    .cart-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      gap: 12px;
+    }
+    .cart-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .cart-item-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cart-item-price {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .cart-item-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qty-btn:hover:not(:disabled) {
+      border-color: var(--blue);
+      background: #f0f4ff;
+    }
+    .qty-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .cart-item-qty {
+      font-size: 0.9rem;
+      font-weight: 600;
+      min-width: 20px;
+      text-align: center;
+    }
+    .delete-item-btn {
+      background: none;
+      border: none;
+      color: var(--error);
+      font-size: 1.1rem;
+      padding: 4px;
+      cursor: pointer;
+    }
+    .cart-summary {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .summary-row.total {
+      font-size: 1.05rem;
+      color: var(--navy);
+      font-weight: 800;
+    }
+    .empty-cart-state {
+      text-align: center;
+      padding: 30px 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* ---------- Toast Notification ---------- */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--navy);
+      color: #fff;
+      padding: 14px 20px;
+      border-radius: 10px;
+      font-size: .9rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(15, 42, 74, .2);
+      z-index: 60;
+      transition: opacity .2s;
+    }
+
+    /* ---------- Footer (Exact match to index.html) ---------- */
+    footer { border-top: 1px solid var(--border); padding: 60px 48px 28px; }
+    .footer-top { max-width: 1300px; margin: 0 auto 40px; display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
+    .footer-brand p { color: var(--muted); max-width: 34ch; margin-top: 12px; font-size: .92rem; }
+    .footer-cols { display: flex; gap: 80px; }
+    .footer-col h4 { font-size: .8rem; font-weight: 700; letter-spacing: .04em; color: var(--navy); margin-bottom: 16px; }
+    .footer-col a { display: block; color: var(--muted); font-size: .92rem; margin-bottom: 12px; }
+    .footer-bottom { max-width: 1300px; margin: 0 auto; padding-top: 24px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: .85rem; color: var(--muted); }
+
+    /* ---------- Login Modal (Exact match to index.html) ---------- */
+    .overlay { position: fixed; inset: 0; background: rgba(15, 42, 74, .45); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; overflow-y: auto; }
+    .card { width: 100%; max-width: 400px; border-radius: 14px; padding: 36px; background: #fff; position: relative; }
+    .close { position: absolute; top: 12px; right: 14px; background: none; border: none; font-size: 1.5rem; color: var(--muted); line-height: 1; }
+    .card .logo { font-size: 1.05rem; margin-bottom: 24px; }
+    .card h1 { font-size: 1.6rem; font-weight: 800; margin-bottom: 6px; line-height: 1.2; color: var(--navy); }
+    .sub { margin-bottom: 24px; font-size: .92rem; color: var(--muted); }
+    form { display: flex; flex-direction: column; gap: 16px; }
+    label { font-size: .82rem; font-weight: 600; display: block; margin-bottom: 6px; }
+    input { width: 100%; padding: 11px 13px; font-size: .95rem; font-family: inherit; border: 1px solid var(--border); background: var(--bg); color: var(--text); border-radius: 8px; }
+    input:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    .field-error { color: var(--error); font-size: .78rem; margin-top: 5px; min-height: 16px; }
+    .primary { margin-top: 8px; padding: 13px; width: 100%; font-size: .95rem; font-weight: 600; border: none; border-radius: 8px; background: var(--navy); color: #fff; }
+    .primary:hover { background: var(--blue-dark); }
+    .primary:disabled { opacity: .5; cursor: not-allowed; }
+    .switch { text-align: center; margin-top: 22px; font-size: .85rem; color: var(--muted); }
+    .linkbtn { background: none; border: none; color: var(--blue); font-size: inherit; font-weight: 600; padding: 0; }
+    .linkbtn:disabled { color: var(--muted); cursor: not-allowed; }
+    .banner { font-size: .82rem; padding: 10px 13px; border: 1px solid #f0c2bd; background: #fdf1f0; border-radius: 8px; color: var(--error); margin-bottom: 16px; display: none; }
+    .banner.show { display: block; }
+    .banner.info { border-color: #c5d6f5; background: #eef4fe; color: var(--blue-dark); }
+    .hint { font-size: .75rem; color: var(--muted); margin-top: 20px; }
+    .verify-actions { display: flex; flex-direction: column; gap: 12px; align-items: center; font-size: .85rem; color: var(--muted); }
+
+    @media (max-width: 900px) {
+      header { padding: 16px 20px; }
+      nav { display: none; }
+      .inv-hero, .controls-wrap, .inv-section { padding-left: 20px; padding-right: 20px; }
+      .inv-hero h1 { font-size: 2rem; }
+      footer { padding: 40px 20px 24px; }
+      .footer-top { flex-direction: column; }
+      .footer-cols { gap: 40px; }
+      .profile-btn .pname { display: none; }
+      .profile-btn { padding: 4px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <a href="index.html" class="logo">
+      <span class="logo-deca">DECA<span class="diamond"></span>CART</span>
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <a href="missionHistory.html">Mission</a>
+      <a href="inventory.html" class="active">Inventory</a>
+      <a href="employee.html">Our Employees</a>
+      <a href="faq.html">FAQ</a>
+      <a href="calendar.html">Calendar</a>
+      <a href="credit.html">Credit</a>
+      <a href="trackerOrder.html">Track Order</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="cart-btn" id="cartBtn">🛒 Cart (<span id="cartCount">0</span>)</button>
+      <button class="login-btn" id="openLogin">Log In</button>
+      <div class="profile hidden" id="profileMenuWrap">
+        <button class="profile-btn" id="profileBtn" aria-haspopup="true" aria-expanded="false">
+          <span class="avatar" id="navAvatar"></span><span class="pname" id="navName"></span>
+        </button>
+        <div class="menu hidden" id="menu">
+          <div class="menu-head"><strong id="menuName"></strong><span id="menuEmail"></span></div>
+          <a href="index.html#account">My profile</a>
+          <button id="menuSignout">Sign out</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Hero -->
+  <section class="inv-hero">
+    <div class="inv-hero-inner">
+      <span class="eyebrow">LIVE CAMPUS STORE INVENTORY</span>
+      <h1>DECA Mart Catalog</h1>
+      <p>Browse real-time availability of snacks, cold drinks, school supplies, and official Lake Travis High School DECA spirit gear.</p>
+    </div>
+  </section>
+
+  <!-- Filter & Search Controls -->
+  <div class="controls-wrap">
+    <div class="filter-tabs" role="tablist" aria-label="Product Categories">
+      <button class="tab-btn active" data-category="All">All Items</button>
+      <button class="tab-btn" data-category="Snacks">Snacks</button>
+      <button class="tab-btn" data-category="Drinks">Drinks</button>
+      <button class="tab-btn" data-category="Supplies">School Supplies</button>
+      <button class="tab-btn" data-category="Apparel">LT Spirit Gear</button>
+    </div>
+
+    <div class="search-sort">
+      <input type="search" id="searchInput" class="search-input" placeholder="Search items...">
+      <select id="sortSelect" class="sort-select" aria-label="Sort products">
+        <option value="featured">Sort: Featured</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="stock-desc">Availability: Most in Stock</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Product Grid -->
+  <main class="inv-section">
+    <div class="results-meta" id="resultsMeta">Showing 12 items</div>
+    <div class="product-grid" id="productGrid"></div>
+    <div class="empty-state hidden" id="emptyState">
+      <h3>No matching items found</h3>
+      <p>Try clearing your search or switching to another category.</p>
+    </div>
+  </main>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast"></div>
+
+  <!-- Cart Modal Overlay -->
+  <div class="overlay hidden" id="cartOverlay">
+    <div class="card cart-modal" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle">
+      <button class="close" id="closeCart" aria-label="Close">×</button>
+      <div class="logo">
+        <span class="logo-deca">DECA<span class="diamond" style="width:8px;height:8px;"></span>MART</span>
+      </div>
+      
+      <h1 id="cartModalTitle">Your Cart</h1>
+      <p class="sub">Review your items for campus pickup at the DECA counter.</p>
+
+      <!-- Cart Items Container -->
+      <div class="cart-items-list" id="cartItemsList">
+        <!-- Dynamically populated -->
+      </div>
+
+      <!-- Cart Summary / Footer -->
+      <div class="cart-summary hidden" id="cartSummary">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <strong id="cartSubtotal">$0.00</strong>
+        </div>
+        <div class="summary-row total">
+          <span>Total Due at Pickup</span>
+          <strong id="cartTotal">$0.00</strong>
+        </div>
+        <button type="button" class="primary" id="checkoutBtn">Proceed to Pickup Order</button>
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-cart-state" id="emptyCartState">
+        <span style="font-size: 2.5rem; display: block; margin-bottom: 8px;">🛒</span>
+        <p>Your cart is empty.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo"><span class="logo-deca">DECA<span class="diamond" style="width:8px;height:8px;"></span>MART</span></div>
+        <p>Connecting Lake Travis High School students with quality convenience and empowering future business leaders.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>EXPLORE</h4>
+          <a href="inventory.html">All Products</a>
+          <a href="inventory.html">New Arrivals</a>
+          <a href="inventory.html">LT Spirit Gear</a>
+        </div>
+        <div class="footer-col">
+          <h4>ABOUT US</h4>
+          <a href="missionHistory.html">Our Mission</a>
+          <a href="employee.html">Meet the Team</a>
+          <a href="faq.html">Contact Chapter</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Lake Travis DECA Mart. All Rights Reserved. Lake Travis High School Chapter.</span>
+    </div>
+  </footer>
+
+  <!-- Login modal -->
+  <div class="overlay hidden" id="overlay">
+    <div class="card" role="dialog" aria-modal="true">
+      <button class="close" id="closeModal" aria-label="Close">×</button>
+      <div class="logo"><span class="logo-deca">DECA<span class="diamond" style="width:8px;height:8px;"></span>MART</span></div>
+
+      <div id="authView">
+        <h1 id="formTitle">Welcome back</h1>
+        <p class="sub" id="formSub">Sign in with your LTISD email to order from the Lake Travis DECA Mart counter.</p>
+        <div class="banner" id="banner"></div>
+        <form id="authForm" novalidate>
+          <div id="nameField" class="hidden">
+            <label for="name">Full name</label>
+            <input type="text" id="name" autocomplete="name" placeholder="Jane Smith">
+            <div class="field-error" id="nameErr"></div>
+          </div>
+          <div>
+            <label for="email">School email</label>
+            <input type="email" id="email" placeholder="you@ltisdschools.net" autocomplete="username">
+            <div class="field-error" id="emailErr"></div>
+          </div>
+          <div>
+            <label for="password">Password</label>
+            <input type="password" id="password" autocomplete="current-password">
+            <div class="field-error" id="passErr"></div>
+          </div>
+          <button type="submit" class="primary" id="submitBtn">Sign in</button>
+        </form>
+        <div class="switch"><span id="switchPrompt">No account yet?</span> <button type="button" class="linkbtn" id="switchBtn">Create one</button></div>
+        <p class="hint">Only @ltisdschools.net accounts are allowed.</p>
+      </div>
+
+      <div id="verifyView" class="hidden">
+        <h1>Verify your email</h1>
+        <p class="sub">We sent a verification link to <strong id="verifyEmail"></strong>. Click it, then press the button below. Check spam if you don't see it.</p>
+        <div class="banner" id="verifyBanner"></div>
+        <div class="verify-actions">
+          <button class="primary" id="checkVerifiedBtn" type="button">I've verified my email</button>
+          <div>Didn't get it? <button class="linkbtn" id="resendBtn" type="button">Resend email</button></div>
+          <button class="linkbtn" id="verifySignoutBtn" type="button">Use a different account</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inventory & Cart Logic -->
+  <script>
+    const INVENTORY = [
+      { id: 1, name: "Takis Fuego (1.2 oz)", category: "Snacks", price: 1.50, stock: 24, emoji: "🌶️", desc: "Rolled tortilla chips with intense chili pepper and lime flavor." },
+      { id: 2, name: "Cheddar Goldfish Bag", category: "Snacks", price: 1.25, stock: 18, emoji: "🧀", desc: "Baked snack crackers made with real cheddar cheese." },
+      { id: 3, name: "Chocolate Chip Muffin", category: "Snacks", price: 2.00, stock: 4, emoji: "🧁", desc: "Freshly stocked bakery-style chocolate chip muffin." },
+      { id: 4, name: "Gatorade Cool Blue (20 oz)", category: "Drinks", price: 2.25, stock: 15, emoji: "🥤", desc: "Chilled electrolyte sports drink to recharge between periods." },
+      { id: 5, name: "Sparkling Ice Black Raspberry", category: "Drinks", price: 2.00, stock: 11, emoji: "🫐", desc: "Zero-sugar sparkling mountain spring water with natural fruit flavor." },
+      { id: 6, name: "Purified Bottled Water", category: "Drinks", price: 1.00, stock: 36, emoji: "💧", desc: "Cold 16.9 fl oz purified drinking water." },
+      { id: 7, name: "Scantron 882-E Pack (2)", category: "Supplies", price: 1.00, stock: 40, emoji: "📝", desc: "Official 100-question testing forms ready for exam days." },
+      { id: 8, name: "Ticonderoga #2 Pencils (4 ct)", category: "Supplies", price: 1.50, stock: 14, emoji: "✏️", desc: "Pre-sharpened cedar pencils with latex-free erasers." },
+      { id: 9, name: "College-Ruled Spiral Notebook", category: "Supplies", price: 2.50, stock: 0, emoji: "📓", desc: "70-sheet single-subject spiral notebook in Cavalier Red or Navy." },
+      { id: 10, name: "LT DECA Chapter Hoodie", category: "Apparel", price: 32.00, stock: 6, emoji: "🧥", desc: "Heavyweight fleece pullover featuring embroidered LT DECA diamond crest." },
+      { id: 11, name: "Cavalier Spirit Crewneck Tee", category: "Apparel", price: 18.00, stock: 12, emoji: "👕", desc: "Soft 100% cotton tee in Lake Travis Red with gold screenprint." },
+      { id: 12, name: "DECA Diamond Lanyard", category: "Apparel", price: 5.00, stock: 22, emoji: "🎗️", desc: "Woven breakaway lanyard with metal keyring and ID badge clip." }
+    ];
+
+    let activeCategory = "All";
+    let searchQuery = "";
+    let sortBy = "featured";
+    let cart = JSON.parse(localStorage.getItem("deca_cart") || "[]");
+
+    const gridEl = document.getElementById("productGrid");
+    const emptyEl = document.getElementById("emptyState");
+    const metaEl = document.getElementById("resultsMeta");
+    const cartCountEl = document.getElementById("cartCount");
+    const toastEl = document.getElementById("toast");
+    let toastTimer;
+
+    function updateCartBadge() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      cartCountEl.textContent = totalItems;
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.add("hidden"), 2500);
+    }
+
+    function addToCart(productId) {
+      const product = INVENTORY.find(p => p.id === productId);
+      if (!product || product.stock === 0) return;
+
+      const existing = cart.find(c => c.id === productId);
+      if (existing) {
+        if (existing.qty >= product.stock) {
+          showToast(`Max available stock (${product.stock}) reached for ${product.name}`);
+          return;
+        }
+        existing.qty += 1;
+      } else {
+        cart.push({ id: product.id, name: product.name, price: product.price, qty: 1 });
+      }
+
+      localStorage.setItem("deca_cart", JSON.stringify(cart));
+      updateCartBadge();
+      showToast(`Added ${product.name} to cart`);
+    }
+
+    function getStockBadge(stock) {
+      if (stock === 0) return `<span class="stock-badge stock-out">Out of Stock</span>`;
+      if (stock <= 6) return `<span class="stock-badge stock-low">Low Stock (${stock} left)</span>`;
+      return `<span class="stock-badge stock-in">In Stock (${stock})</span>`;
+    }
+
+    function renderProducts() {
+      let items = INVENTORY.filter(item => {
+        const matchesCat = activeCategory === "All" || item.category === activeCategory;
+        const matchesSearch = item.name.toLowerCase().includes(searchQuery) ||
+                              item.desc.toLowerCase().includes(searchQuery);
+        return matchesCat && matchesSearch;
+      });
+
+      if (sortBy === "price-asc") items.sort((a, b) => a.price - b.price);
+      else if (sortBy === "price-desc") items.sort((a, b) => b.price - a.price);
+      else if (sortBy === "stock-desc") items.sort((a, b) => b.stock - a.stock);
+
+      metaEl.textContent = `Showing ${items.length} ${items.length === 1 ? "item" : "items"}`;
+
+      if (items.length === 0) {
+        gridEl.innerHTML = "";
+        emptyEl.classList.remove("hidden");
+        return;
+      }
+
+      emptyEl.classList.add("hidden");
+      gridEl.innerHTML = items.map(item => `
+        <article class="product-card">
+          <div class="product-thumb">
+            <span class="cat-tag">${item.category}</span>
+            ${getStockBadge(item.stock)}
+            <span aria-hidden="true">${item.emoji}</span>
+          </div>
+          <div class="product-body">
+            <h2 class="product-title">${item.name}</h2>
+            <p class="product-desc">${item.desc}</p>
+            <div class="product-footer">
+              <span class="price">$${item.price.toFixed(2)}</span>
+              <button
+                type="button"
+                class="add-btn"
+                onclick="addToCart(${item.id})"
+                ${item.stock === 0 ? "disabled" : ""}
+              >
+                ${item.stock === 0 ? "Sold Out" : "+ Add to Cart"}
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.category;
+        renderProducts();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      renderProducts();
+    });
+
+    document.getElementById("sortSelect").addEventListener("change", e => {
+      sortBy = e.target.value;
+      renderProducts();
+    });
+
+    // --- Cart Modal Interaction Logic ---
+    const cartOverlay = document.getElementById("cartOverlay");
+    const cartBtn = document.getElementById("cartBtn");
+    const closeCart = document.getElementById("closeCart");
+    const cartItemsList = document.getElementById("cartItemsList");
+    const cartSummary = document.getElementById("cartSummary");
+    const emptyCartState = document.getElementById("emptyCartState");
+    const cartSubtotalEl = document.getElementById("cartSubtotal");
+    const cartTotalEl = document.getElementById("cartTotal");
+    const checkoutBtn = document.getElementById("checkoutBtn");
+
+    function openCartModal() {
+      renderCartModal();
+      cartOverlay.classList.remove("hidden");
+    }
+
+    function closeCartModal() {
+      cartOverlay.classList.add("hidden");
+    }
+
+    cartBtn.addEventListener("click", openCartModal);
+    closeCart.addEventListener("click", closeCartModal);
+    cartOverlay.addEventListener("click", e => {
+      if (e.target === cartOverlay) closeCartModal();
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeCartModal();
+    });
+
+    function updateItemQty(productId, delta) {
+      const cartItem = cart.find(c => c.id === productId);
+      const product = INVENTORY.find(p => p.id === productId);
+      if (!cartItem || !product) return;
+
+      const newQty = cartItem.qty + delta;
+      if (newQty <= 0) {
+        removeFromCart(productId);
+        return;
+      }
+      if (newQty > product.stock) {
+        showToast(`Only ${product.stock} left in stock!`);
+        return;
+      }
+
+      cartItem.qty = newQty;
+      localStorage.setItem("deca_cart", JSON.stringify(cart));
+      updateCartBadge();
+      renderCartModal();
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter(c => c.id !== productId);
+      localStorage.setItem("deca_cart", JSON.stringify(cart));
+      updateCartBadge();
+      renderCartModal();
+      showToast("Item removed from cart");
+    }
+
+    function renderCartModal() {
+      if (cart.length === 0) {
+        cartItemsList.innerHTML = "";
+        cartSummary.classList.add("hidden");
+        emptyCartState.classList.remove("hidden");
+        return;
+      }
+
+      emptyCartState.classList.add("hidden");
+      cartSummary.classList.remove("hidden");
+
+      let subtotal = 0;
+      cartItemsList.innerHTML = cart.map(item => {
+        const product = INVENTORY.find(p => p.id === item.id);
+        const maxStock = product ? product.stock : item.qty;
+        const itemTotal = item.price * item.qty;
+        subtotal += itemTotal;
+
+        return `
+          <div class="cart-item-row">
+            <div class="cart-item-info">
+              <div class="cart-item-title">${item.name}</div>
+              <div class="cart-item-price">$${item.price.toFixed(2)} each</div>
+            </div>
+            <div class="cart-item-controls">
+              <button type="button" class="qty-btn" onclick="updateItemQty(${item.id}, -1)">-</button>
+              <span class="cart-item-qty">${item.qty}</span>
+              <button type="button" class="qty-btn" onclick="updateItemQty(${item.id}, 1)" ${item.qty >= maxStock ? 'disabled' : ''}>+</button>
+              <button type="button" class="linkbtn delete-item-btn" onclick="removeFromCart(${item.id})" title="Remove item">🗑️</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      cartSubtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+      cartTotalEl.textContent = `$${subtotal.toFixed(2)}`;
+    }
+
+    checkoutBtn.addEventListener("click", () => {
+      const user = auth.currentUser;
+      if (!user) {
+        closeCartModal();
+        document.getElementById("openLogin").click();
+        showToast("Please sign in with your school account to complete your order.");
+        return;
+      }
+      showToast("Order submitted! Head to the DECA counter to pick up.");
+      cart = [];
+      localStorage.removeItem("deca_cart");
+      updateCartBadge();
+      closeCartModal();
+    });
+
+    updateCartBadge();
+    renderProducts();
+  </script>
+
+  <!-- Firebase Auth Logic (Exact match to index.html) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, updateProfile, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+    const app = initializeApp({
+      apiKey: "AIzaSyCV0Hr4fyZTvIIUd1meLznJyaEkv761Nf0",
+      authDomain: "deca-online-store.firebaseapp.com",
+      projectId: "deca-online-store",
+      storageBucket: "deca-online-store.firebasestorage.app",
+      messagingSenderId: "542379553359",
+      appId: "1:542379553359:web:75e151454e06b6e10b303a",
+      measurementId: "G-3WJRVBBQ5D"
+    });
+    const auth = getAuth(app);
+
+    const DOMAIN = 'ltisdschools.net';
+    const isDistrict = e => (e || '').toLowerCase().split('@')[1] === DOMAIN;
+    const $ = id => document.getElementById(id);
+
+    let mode = 'login', pendingMsg = '';
+
+    function displayName(u) {
+      if (u.displayName) return u.displayName;
+      return u.email.split('@')[0].split(/[._-]+/).filter(Boolean)
+        .map(w => w[0].toUpperCase() + w.slice(1)).join(' ');
+    }
+    function initials(n) {
+      const p = n.split(' ').filter(Boolean);
+      return ((p[0] || '?')[0] + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase();
+    }
+    function banner(el, msg, info) { el.textContent = msg; el.classList.toggle('info', !!info); el.classList.add('show'); }
+    function clear(el) { el.textContent = ''; el.classList.remove('show', 'info'); }
+
+    function openModal(view) {
+      $('overlay').classList.remove('hidden');
+      $('authView').classList.toggle('hidden', view !== 'auth');
+      $('verifyView').classList.toggle('hidden', view !== 'verify');
+      if (view === 'auth') $('email').focus();
+    }
+    function closeModal() { $('overlay').classList.add('hidden'); }
+
+    function setMode(next) {
+      mode = next;
+      clear($('banner'));
+      ['nameErr', 'emailErr', 'passErr'].forEach(i => $(i).textContent = '');
+      $('authForm').reset();
+      const login = mode === 'login';
+      $('nameField').classList.toggle('hidden', login);
+      $('formTitle').textContent = login ? 'Welcome back' : 'Create an account';
+      $('formSub').textContent = login ? 'Sign in with your LTISD email to order from the DECA Mart counter.' : 'Use your @ltisdschools.net email and pick a password.';
+      $('submitBtn').textContent = login ? 'Sign in' : 'Create account';
+      $('switchPrompt').textContent = login ? 'No account yet?' : 'Already registered?';
+      $('switchBtn').textContent = login ? 'Create one' : 'Sign in';
+      $('password').setAttribute('autocomplete', login ? 'current-password' : 'new-password');
+    }
+
+    function friendlyError(err) {
+      switch (err && err.code) {
+        case 'auth/email-already-in-use': return 'That email is already registered. Try signing in instead.';
+        case 'auth/invalid-email': return 'Enter a valid email address.';
+        case 'auth/weak-password': return 'Password needs at least 6 characters.';
+        case 'auth/invalid-credential': case 'auth/wrong-password': case 'auth/user-not-found': return 'Email or password is incorrect.';
+        case 'auth/too-many-requests': return 'Too many attempts. Wait a moment and try again.';
+        default: return 'Something went wrong. Please try again.';
+      }
+    }
+
+    $('openLogin').onclick = () => { setMode('login'); openModal('auth'); };
+    $('closeModal').onclick = closeModal;
+    $('overlay').addEventListener('click', e => { if (e.target === $('overlay')) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); toggleMenu(false); } });
+    $('switchBtn').onclick = () => setMode(mode === 'login' ? 'signup' : 'login');
+
+    function toggleMenu(open) {
+      $('menu').classList.toggle('hidden', !open);
+      $('profileBtn').setAttribute('aria-expanded', open);
+    }
+    $('profileBtn').onclick = e => { e.stopPropagation(); toggleMenu($('menu').classList.contains('hidden')); };
+    document.addEventListener('click', e => { if (!$('profileMenuWrap').contains(e.target)) toggleMenu(false); });
+    $('menu').querySelector('a').addEventListener('click', () => toggleMenu(false));
+    ['menuSignout', 'verifySignoutBtn'].forEach(id => $(id).onclick = () => { toggleMenu(false); signOut(auth); });
+
+    $('authForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      clear($('banner'));
+      ['nameErr', 'emailErr', 'passErr'].forEach(i => $(i).textContent = '');
+      const name = $('name').value.trim();
+      const email = $('email').value.trim().toLowerCase();
+      const pass = $('password').value;
+      let ok = true;
+      if (mode === 'signup' && !name) { $('nameErr').textContent = 'Enter your name.'; ok = false; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('emailErr').textContent = 'Enter a valid email address.'; ok = false; }
+      else if (!isDistrict(email)) { $('emailErr').textContent = 'Use your @' + DOMAIN + ' email.'; ok = false; }
+      if (pass.length < 6) { $('passErr').textContent = 'Password needs at least 6 characters.'; ok = false; }
+      if (!ok) return;
+
+      $('submitBtn').disabled = true;
+      try {
+        if (mode === 'signup') {
+          const cred = await createUserWithEmailAndPassword(auth, email, pass);
+          await updateProfile(cred.user, { displayName: name });
+          await sendEmailVerification(cred.user);
+          render(cred.user);
+        } else {
+          await signInWithEmailAndPassword(auth, email, pass);
+        }
+      } catch (err) {
+        banner($('banner'), friendlyError(err));
+      } finally {
+        $('submitBtn').disabled = false;
+      }
+    });
+
+    $('checkVerifiedBtn').onclick = async () => {
+      clear($('verifyBanner'));
+      const user = auth.currentUser;
+      if (!user) return;
+      $('checkVerifiedBtn').disabled = true;
+      try {
+        await user.reload();
+        if (user.emailVerified) { await user.getIdToken(true); render(user); }
+        else banner($('verifyBanner'), 'Not verified yet. Click the link in the email first.');
+      } catch (err) {
+        banner($('verifyBanner'), friendlyError(err));
+      } finally {
+        $('checkVerifiedBtn').disabled = false;
+      }
+    };
+
+    $('resendBtn').onclick = async () => {
+      clear($('verifyBanner'));
+      const user = auth.currentUser;
+      if (!user) return;
+      $('resendBtn').disabled = true;
+      try { await sendEmailVerification(user); banner($('verifyBanner'), 'Verification email sent again.', true); }
+      catch (err) { banner($('verifyBanner'), friendlyError(err)); }
+      setTimeout(() => $('resendBtn').disabled = false, 30000);
+    };
+
+    function setSignedOutUI() {
+      $('openLogin').classList.remove('hidden');
+      $('profileMenuWrap').classList.add('hidden');
+    }
+
+    function render(user) {
+      window.decaCurrentUser = user;
+      if (!user) {
+        setSignedOutUI();
+        if (pendingMsg) { setMode('login'); openModal('auth'); banner($('banner'), pendingMsg); pendingMsg = ''; }
+        return;
+      }
+      if (!isDistrict(user.email)) {
+        pendingMsg = 'Only @' + DOMAIN + ' accounts can use DECA Mart.';
+        signOut(auth);
+        return;
+      }
+      if (!user.emailVerified) {
+        setSignedOutUI();
+        $('verifyEmail').textContent = user.email;
+        clear($('verifyBanner'));
+        openModal('verify');
+        return;
+      }
+
+      const name = displayName(user), first = name.split(' ')[0];
+      closeModal();
+      $('openLogin').classList.add('hidden');
+      $('profileMenuWrap').classList.remove('hidden');
+      $('navAvatar').textContent = initials(name);
+      $('navName').textContent = first;
+      $('menuName').textContent = name;
+      $('menuEmail').textContent = user.email;
+    }
+
+    onAuthStateChanged(auth, render);
+    setMode('login');
+  </script>
+</body>
+</html>

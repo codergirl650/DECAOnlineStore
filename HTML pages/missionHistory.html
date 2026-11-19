@@ -9,90 +9,176 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --blue: #1e4b8c;
-      --blue-dark: #183d73;
+      --navy: #0f2a4a;
+      --blue: #1d5fd6;
+      --blue-dark: #16468f;
+      --brand-blue: #1e4b8c;
       --ink: #1a202c;
-      --muted: #6b7686;
+      --text: #1a2436;
+      --muted: #5b6675;
+      --border: #e3e7ee;
       --line: #e6e9ef;
       --line-blue: #b8c7de;
       --bg: #f8f9fb;
+      --header-bg: #f5f7fa;
       --white: #ffffff;
+      --error: #c0362c;
       --radius: 16px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       color: var(--ink);
       background: var(--bg);
       line-height: 1.5;
     }
 
     a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    .hidden { display: none !important; }
 
     :focus-visible {
       outline: 2px solid var(--blue);
-      outline-offset: 3px;
+      outline-offset: 2px;
     }
 
-    /* ---------- Header ---------- */
-    .site-header {
+    /* ---------- Header (Exact match to index.html) ---------- */
+    header.site-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
-      padding: 18px 58px;
+      padding: 18px 48px;
       background: var(--white);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .brand { display: flex; align-items: center; gap: 12px; }
-
-    .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      background: var(--blue);
+      border-bottom: 1px solid var(--border);
       position: relative;
     }
-    .brand-icon::after {
-      content: "";
-      position: absolute;
-      inset: 9px;
-      border: 2px solid var(--white);
-      border-radius: 3px;
-      transform: rotate(45deg) scale(.8);
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--navy);
+      letter-spacing: .02em;
     }
-
-    .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
-    .brand-name { font-size: 18px; font-weight: 700; color: var(--blue); }
-    .brand-sub {
-      font-size: 9.5px;
-      font-weight: 500;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      color: var(--muted);
+    .logo-deca {
+      display: inline-flex;
+      align-items: center;
+      font-weight: 900;
+      letter-spacing: .05em;
     }
-
-    .nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 22px; font-size: 14px; font-weight: 500; }
-    .nav a { padding: 6px 0; position: relative; }
-    .nav a.active { color: var(--blue); font-weight: 600; }
-    .nav a.active::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 14px;
-      height: 2px;
+    .logo-deca .diamond {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
       background: var(--blue);
-      border-radius: 2px;
+      transform: rotate(45deg);
+      margin: 0 2px;
     }
+    nav.nav {
+      display: flex;
+      gap: 36px;
+    }
+    nav.nav a {
+      font-size: .95rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+    nav.nav a.active {
+      color: var(--blue);
+      font-weight: 600;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .cart-btn {
+      background: #eef4ff;
+      color: var(--blue-dark);
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: .9rem;
+      border: 1px solid #d9e6fb;
+    }
+    .login-btn {
+      padding: 9px 18px;
+      border-radius: 8px;
+      border: 1px solid #d7dbe2;
+      background: #fff;
+      font-weight: 600;
+      font-size: .9rem;
+      color: var(--text);
+    }
+    .login-btn:hover { border-color: var(--blue); }
+
+    /* Profile menu */
+    .profile { position: relative; }
+    .profile-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 1px solid #d7dbe2;
+      border-radius: 999px;
+      padding: 4px 14px 4px 4px;
+      font-weight: 600;
+      font-size: .9rem;
+      color: var(--text);
+    }
+    .nav-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      width: 240px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(15, 42, 74, .12);
+      padding: 8px;
+      z-index: 20;
+    }
+    .menu-head {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 6px;
+    }
+    .menu-head strong { display: block; font-size: .92rem; color: var(--navy); }
+    .menu-head span { font-size: .8rem; color: var(--muted); word-break: break-all; }
+    .menu a, .menu button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 9px 12px;
+      border: none;
+      background: none;
+      border-radius: 8px;
+      font-size: .9rem;
+      color: var(--text);
+    }
+    .menu a:hover, .menu button:hover { background: var(--header-bg); }
 
     /* ---------- Hero ---------- */
     .hero {
-      background: var(--blue);
-      color: var(--white);
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      /* background: var(--brand-blue); */
+      color: var(--blue-dark);
       text-align: center;
       padding: 60px 24px 42px;
     }
@@ -101,7 +187,7 @@
       font-weight: 600;
       letter-spacing: .16em;
       text-transform: uppercase;
-      color: #cfdbee;
+      color: #1d5fd6;
     }
     .hero h1 {
       font-size: 38px;
@@ -113,11 +199,12 @@
       max-width: 640px;
       margin: 0 auto;
       font-size: 15.5px;
-      color: #e3ebf7;
+      color: rgb(13, 21, 99);
     }
 
     /* ---------- Main layout ---------- */
     .content {
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 44px;
@@ -134,7 +221,7 @@
       position: relative;
       border-radius: var(--radius);
       overflow: hidden;
-      background: #dfe5ee; /* shows while image is missing */
+      background: #dfe5ee;
       aspect-ratio: 564 / 307;
     }
     .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -193,7 +280,6 @@
     }
     .milestone:last-child { padding-bottom: 0; }
 
-    /* vertical connector */
     .milestone::before {
       content: "";
       position: absolute;
@@ -205,12 +291,11 @@
     }
     .milestone:last-child::before { display: none; }
 
-    /* circle marker */
     .dot {
       flex: 0 0 28px;
       width: 28px;
       height: 28px;
-      border: 2px solid var(--blue);
+      border: 2px solid var(--brand-blue);
       border-radius: 50%;
       background: var(--white);
       position: relative;
@@ -221,7 +306,7 @@
       position: absolute;
       inset: 7px;
       border-radius: 50%;
-      background: var(--blue);
+      background: var(--brand-blue);
     }
 
     .milestone-body { padding-top: 2px; min-width: 0; }
@@ -231,7 +316,7 @@
       font-weight: 600;
       letter-spacing: .1em;
       text-transform: uppercase;
-      color: var(--blue);
+      color: var(--brand-blue);
     }
     .milestone-title {
       font-size: 16.5px;
@@ -244,10 +329,95 @@
       color: var(--muted);
     }
 
-    /* ---------- Responsive ---------- */
+    /* ---------- Login Modal (Exact match to index.html) ---------- */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 42, 74, .45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+      overflow-y: auto;
+    }
+    .card {
+      width: 100%;
+      max-width: 400px;
+      border-radius: 14px;
+      padding: 36px;
+      background: #fff;
+      position: relative;
+    }
+    .close {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--muted);
+      line-height: 1;
+    }
+    .card .logo { font-size: 1.05rem; margin-bottom: 24px; }
+    .card h1 { font-size: 1.6rem; font-weight: 800; margin-bottom: 6px; line-height: 1.2; color: var(--navy); }
+    .sub { margin-bottom: 24px; font-size: .92rem; color: var(--muted); }
+    form { display: flex; flex-direction: column; gap: 16px; }
+    label { font-size: .82rem; font-weight: 600; display: block; margin-bottom: 6px; }
+    input {
+      width: 100%;
+      padding: 11px 13px;
+      font-size: .95rem;
+      font-family: inherit;
+      border: 1px solid var(--border);
+      background: var(--header-bg);
+      color: var(--text);
+      border-radius: 8px;
+    }
+    .field-error { color: var(--error); font-size: .78rem; margin-top: 5px; min-height: 16px; }
+    .primary {
+      margin-top: 8px;
+      padding: 13px;
+      width: 100%;
+      font-size: .95rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      background: var(--navy);
+      color: #fff;
+    }
+    .primary:hover { background: var(--blue-dark); }
+    .primary:disabled { opacity: .5; cursor: not-allowed; }
+    .switch { text-align: center; margin-top: 22px; font-size: .85rem; color: var(--muted); }
+    .linkbtn { background: none; border: none; color: var(--blue); font-size: inherit; font-weight: 600; padding: 0; }
+    .linkbtn:disabled { color: var(--muted); cursor: not-allowed; }
+    .banner {
+      font-size: .82rem;
+      padding: 10px 13px;
+      border: 1px solid #f0c2bd;
+      background: #fdf1f0;
+      border-radius: 8px;
+      color: var(--error);
+      margin-bottom: 16px;
+      display: none;
+    }
+    .banner.show { display: block; }
+    .banner.info { border-color: #c5d6f5; background: #eef4fe; color: var(--blue-dark); }
+    .hint { font-size: .75rem; color: var(--muted); margin-top: 20px; }
+    .verify-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+      font-size: .85rem;
+      color: var(--muted);
+    }
+
     @media (max-width: 900px) {
-      .site-header { flex-direction: column; padding: 16px 24px; }
-      .nav { flex-wrap: wrap; justify-content: center; gap: 18px; }
+      header.site-header { padding: 16px 20px; }
+      nav.nav { display: none; }
+      .profile-btn .pname { display: none; }
+      .profile-btn { padding: 4px; }
       .content { grid-template-columns: 1fr; gap: 32px; }
       .hero h1 { font-size: 30px; }
     }
@@ -255,25 +425,36 @@
 </head>
 <body>
 
-  <!-- NAV -->
+  <!-- NAV (Exact match to index.html) -->
   <header class="site-header">
-    <a class="brand" href="index.html">
-      <span class="brand-icon" aria-hidden="true"></span>
-      <span class="brand-text">
-        <span class="brand-name">DECA Cart</span>
-        <span class="brand-sub">Student Enterprise</span>
-      </span>
+    <a href="index.html" class="logo">
+      <span class="logo-deca">DECA<span class="diamond"></span>CART</span>
     </a>
+
     <nav class="nav" aria-label="Main">
-      <a href="missionHistory.html">Mission</a>
+      <a href="missionHistory.html" class="active">Mission</a>
       <a href="inventory.html">Inventory</a>
       <a href="employee.html">Our Employees</a>
       <a href="faq.html">FAQ</a>
       <a href="calendar.html">Calendar</a>
       <a href="credit.html">Credit</a>
       <a href="trackerOrder.html">Track Order</a>
-
     </nav>
+
+    <div class="header-actions">
+      <a href="#" class="cart-btn">🛒 Cart (0)</a>
+      <button class="login-btn" id="openLogin">Log In</button>
+      <div class="profile hidden" id="profileMenuWrap">
+        <button class="profile-btn" id="profileBtn" aria-haspopup="true" aria-expanded="false">
+          <span class="nav-avatar" id="navAvatar"></span><span class="pname" id="navName"></span>
+        </button>
+        <div class="menu hidden" id="menu">
+          <div class="menu-head"><strong id="menuName"></strong><span id="menuEmail"></span></div>
+          <a href="index.html#account">My profile</a>
+          <button id="menuSignout">Sign out</button>
+        </div>
+      </div>
+    </div>
   </header>
 
   <!-- HERO -->
@@ -289,91 +470,283 @@
     <!-- LEFT COLUMN -->
     <div class="left-col">
       <figure class="photo">
-        <img src="images/operating-board.jpg" alt="DECA Mart operating board standing in front of the store shelves">
-        <figcaption>DECA Mart Operating Board 2026</figcaption>
+        <img src="./pic.jpeg" alt="DECA Mart operating board standing in front of the store shelves">
       </figure>
 
       <blockquote class="quote-card">
-        <p>"Operating this store taught us how to run a real supply chain, build an online store, and manage marketing calendars under pressure. We didn't just learn business theory; we lived it."</p>
+        <p>&ldquo;Building DECA Cart taught us how to turn classroom theory into daily reality. Every inventory decision and customer interaction prepares us for the business world.&rdquo;</p>
         <footer>
-          <img class="avatar" src="images/sarah-jenkins.jpg" alt="">
           <div>
-            <strong>Sarah Jenkins</strong>
-            <span>Co-Founder &amp; Chief Operations Officer</span>
+            <strong>Lake Travis DECA Chapter</strong>
+            <span>Student Leadership Team</span>
           </div>
         </footer>
       </blockquote>
     </div>
 
-    <!-- RIGHT COLUMN: TIMELINE -->
-    <section class="timeline-card" aria-labelledby="timeline-title">
-      <h2 id="timeline-title">Evolution Timeline</h2>
-
-      <ol class="timeline">
-
-        <!-- Copy this <li> block for each milestone -->
+    <!-- RIGHT COLUMN (Timeline) -->
+    <div class="timeline-card">
+      <h2>Chapter Milestones</h2>
+      <ul class="timeline">
         <li class="milestone">
-          <span class="dot" aria-hidden="true"></span>
+          <div class="dot" aria-hidden="true"></div>
           <div class="milestone-body">
-            <p class="milestone-date"><!-- Season + Year --></p>
-            <h3 class="milestone-title"><!-- Milestone title --></h3>
-            <p class="milestone-desc"><!-- Milestone description --></p>
+            <span class="milestone-date">August 2027</span>
+            <h3 class="milestone-title">Planning</h3>
+            <p class="milestone-desc">Wanted to boost sales for DECA Mart to help our chapter. Simultaneously noticed the lines in the DECA Mart were long due to our new setup. We came up with a solution, DECA Cart, and presented it with our advisors and administration.</p>
           </div>
         </li>
-
         <li class="milestone">
-          <span class="dot" aria-hidden="true"></span>
+          <div class="dot" aria-hidden="true"></div>
           <div class="milestone-body">
-            <p class="milestone-date"></p>
-            <h3 class="milestone-title"></h3>
-            <p class="milestone-desc"></p>
+            <span class="milestone-date">September 2027</span>
+            <h3 class="milestone-title">Prototyping</h3>
+            <p class="milestone-desc">Mapped out website layout on Figma and coded basic pages. Obtained feedback from our computer science teacher.</p>
           </div>
         </li>
-
         <li class="milestone">
-          <span class="dot" aria-hidden="true"></span>
+          <div class="dot" aria-hidden="true"></div>
           <div class="milestone-body">
-            <p class="milestone-date"></p>
-            <h3 class="milestone-title"></h3>
-            <p class="milestone-desc"></p>
+            <span class="milestone-date">October 2027</span>
+            <h3 class="milestone-title">Testing</h3>
+            <p class="milestone-desc">With a working prototype and basic pages coded, we tested and informed the LT DECA Mart employees about our product. We explained the functionality of the backend to give them a better understanding of our product.</p>
           </div>
         </li>
-
         <li class="milestone">
-          <span class="dot" aria-hidden="true"></span>
+          <div class="dot" aria-hidden="true"></div>
           <div class="milestone-body">
-            <p class="milestone-date"></p>
-            <h3 class="milestone-title"></h3>
-            <p class="milestone-desc"></p>
+            <span class="milestone-date">November 2027-Present</span>
+            <h3 class="milestone-title">Final building, feedback &amp; testing</h3>
+            <p class="milestone-desc">Right now, we are working on building our website, getting feedback along the way, and testing it in the DECA mart. We hope to launch our store by January 14, 2027.</p>
           </div>
         </li>
-
-        <li class="milestone">
-          <span class="dot" aria-hidden="true"></span>
-          <div class="milestone-body">
-            <p class="milestone-date"></p>
-            <h3 class="milestone-title"></h3>
-            <p class="milestone-desc"></p>
-          </div>
-        </li>
-
-      </ol>
-    </section>
+      </ul>
+    </div>
 
   </main>
 
-  <script>
-    // Highlights the nav link that matches the current page.
-    // Paste the same <nav> and this script into every page.
-    (function () {
-      var current = location.pathname.split("/").pop() || "index.html";
-      document.querySelectorAll(".nav a").forEach(function (link) {
-        if (link.getAttribute("href") === current) {
-          link.classList.add("active");
-          link.setAttribute("aria-current", "page");
-        }
-      });
-    })();
+  <!-- Login modal (Exact match to index.html) -->
+  <div class="overlay hidden" id="overlay">
+    <div class="card" role="dialog" aria-modal="true">
+      <button class="close" id="closeModal" aria-label="Close">×</button>
+      <div class="logo"><span class="logo-deca">DECA<span class="diamond" style="width:8px;height:8px;"></span>MART</span></div>
+
+      <div id="authView">
+        <h1 id="formTitle">Welcome back</h1>
+        <p class="sub" id="formSub">Sign in with your LTISD email to order from the Lake Travis DECA Mart counter.</p>
+        <div class="banner" id="banner"></div>
+        <form id="authForm" novalidate>
+          <div id="nameField" class="hidden">
+            <label for="name">Full name</label>
+            <input type="text" id="name" autocomplete="name" placeholder="Jane Smith">
+            <div class="field-error" id="nameErr"></div>
+          </div>
+          <div>
+            <label for="email">School email</label>
+            <input type="email" id="email" placeholder="you@ltisdschools.net" autocomplete="username">
+            <div class="field-error" id="emailErr"></div>
+          </div>
+          <div>
+            <label for="password">Password</label>
+            <input type="password" id="password" autocomplete="current-password">
+            <div class="field-error" id="passErr"></div>
+          </div>
+          <button type="submit" class="primary" id="submitBtn">Sign in</button>
+        </form>
+        <div class="switch"><span id="switchPrompt">No account yet?</span> <button type="button" class="linkbtn" id="switchBtn">Create one</button></div>
+        <p class="hint">Only @ltisdschools.net accounts are allowed.</p>
+      </div>
+
+      <div id="verifyView" class="hidden">
+        <h1>Verify your email</h1>
+        <p class="sub">We sent a verification link to <strong id="verifyEmail"></strong>. Click it, then press the button below. Check spam if you don't see it.</p>
+        <div class="banner" id="verifyBanner"></div>
+        <div class="verify-actions">
+          <button class="primary" id="checkVerifiedBtn" type="button">I've verified my email</button>
+          <div>Didn't get it? <button class="linkbtn" id="resendBtn" type="button">Resend email</button></div>
+          <button class="linkbtn" id="verifySignoutBtn" type="button">Use a different account</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+  import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, updateProfile, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+  const app = initializeApp({
+    apiKey: "AIzaSyCV0Hr4fyZTvIIUd1meLznJyaEkv761Nf0",
+    authDomain: "deca-online-store.firebaseapp.com",
+    projectId: "deca-online-store",
+    storageBucket: "deca-online-store.firebasestorage.app",
+    messagingSenderId: "542379553359",
+    appId: "1:542379553359:web:75e151454e06b6e10b303a",
+    measurementId: "G-3WJRVBBQ5D"
+  });
+  const auth = getAuth(app);
+
+  const DOMAIN = 'ltisdschools.net';
+  const isDistrict = e => (e || '').toLowerCase().split('@')[1] === DOMAIN;
+  const $ = id => document.getElementById(id);
+
+  let mode = 'login', pendingMsg = '';
+
+  function displayName(u) {
+    if (u.displayName) return u.displayName;
+    return u.email.split('@')[0].split(/[._-]+/).filter(Boolean)
+      .map(w => w[0].toUpperCase() + w.slice(1)).join(' ');
+  }
+  function initials(n) {
+    const p = n.split(' ').filter(Boolean);
+    return ((p[0] || '?')[0] + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase();
+  }
+  function banner(el, msg, info) { el.textContent = msg; el.classList.toggle('info', !!info); el.classList.add('show'); }
+  function clear(el) { el.textContent = ''; el.classList.remove('show', 'info'); }
+
+  function openModal(view) {
+    $('overlay').classList.remove('hidden');
+    $('authView').classList.toggle('hidden', view !== 'auth');
+    $('verifyView').classList.toggle('hidden', view !== 'verify');
+    if (view === 'auth') $('email').focus();
+  }
+  function closeModal() { $('overlay').classList.add('hidden'); }
+
+  function setMode(next) {
+    mode = next;
+    clear($('banner'));
+    ['nameErr', 'emailErr', 'passErr'].forEach(i => $(i).textContent = '');
+    $('authForm').reset();
+    const login = mode === 'login';
+    $('nameField').classList.toggle('hidden', login);
+    $('formTitle').textContent = login ? 'Welcome back' : 'Create an account';
+    $('formSub').textContent = login ? 'Sign in with your LTISD email to order from the DECA Mart counter.' : 'Use your @ltisdschools.net email and pick a password.';
+    $('submitBtn').textContent = login ? 'Sign in' : 'Create account';
+    $('switchPrompt').textContent = login ? 'No account yet?' : 'Already registered?';
+    $('switchBtn').textContent = login ? 'Create one' : 'Sign in';
+    $('password').setAttribute('autocomplete', login ? 'current-password' : 'new-password');
+  }
+
+  function friendlyError(err) {
+    switch (err && err.code) {
+      case 'auth/email-already-in-use': return 'That email is already registered. Try signing in instead.';
+      case 'auth/invalid-email': return 'Enter a valid email address.';
+      case 'auth/weak-password': return 'Password needs at least 6 characters.';
+      case 'auth/invalid-credential': case 'auth/wrong-password': case 'auth/user-not-found': return 'Email or password is incorrect.';
+      case 'auth/too-many-requests': return 'Too many attempts. Wait a moment and try again.';
+      default: return 'Something went wrong. Please try again.';
+    }
+  }
+
+  $('openLogin').onclick = () => { setMode('login'); openModal('auth'); };
+  $('closeModal').onclick = closeModal;
+  $('overlay').addEventListener('click', e => { if (e.target === $('overlay')) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); toggleMenu(false); } });
+  $('switchBtn').onclick = () => setMode(mode === 'login' ? 'signup' : 'login');
+
+  function toggleMenu(open) {
+    $('menu').classList.toggle('hidden', !open);
+    $('profileBtn').setAttribute('aria-expanded', open);
+  }
+  $('profileBtn').onclick = e => { e.stopPropagation(); toggleMenu($('menu').classList.contains('hidden')); };
+  document.addEventListener('click', e => { if (!$('profileMenuWrap').contains(e.target)) toggleMenu(false); });
+  $('menu').querySelector('a').addEventListener('click', () => toggleMenu(false));
+  ['menuSignout', 'verifySignoutBtn'].forEach(id => $(id).onclick = () => { toggleMenu(false); signOut(auth); });
+
+  $('authForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    clear($('banner'));
+    ['nameErr', 'emailErr', 'passErr'].forEach(i => $(i).textContent = '');
+    const name = $('name').value.trim();
+    const email = $('email').value.trim().toLowerCase();
+    const pass = $('password').value;
+    let ok = true;
+    if (mode === 'signup' && !name) { $('nameErr').textContent = 'Enter your name.'; ok = false; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('emailErr').textContent = 'Enter a valid email address.'; ok = false; }
+    else if (!isDistrict(email)) { $('emailErr').textContent = 'Use your @' + DOMAIN + ' email.'; ok = false; }
+    if (pass.length < 6) { $('passErr').textContent = 'Password needs at least 6 characters.'; ok = false; }
+    if (!ok) return;
+
+    $('submitBtn').disabled = true;
+    try {
+      if (mode === 'signup') {
+        const cred = await createUserWithEmailAndPassword(auth, email, pass);
+        await updateProfile(cred.user, { displayName: name });
+        await sendEmailVerification(cred.user);
+        render(cred.user);
+      } else {
+        await signInWithEmailAndPassword(auth, email, pass);
+      }
+    } catch (err) {
+      banner($('banner'), friendlyError(err));
+    } finally {
+      $('submitBtn').disabled = false;
+    }
+  });
+
+  $('checkVerifiedBtn').onclick = async () => {
+    clear($('verifyBanner'));
+    const user = auth.currentUser;
+    if (!user) return;
+    $('checkVerifiedBtn').disabled = true;
+    try {
+      await user.reload();
+      if (user.emailVerified) { await user.getIdToken(true); render(user); }
+      else banner($('verifyBanner'), 'Not verified yet. Click the link in the email first.');
+    } catch (err) {
+      banner($('verifyBanner'), friendlyError(err));
+    } finally {
+      $('checkVerifiedBtn').disabled = false;
+    }
+  };
+
+  $('resendBtn').onclick = async () => {
+    clear($('verifyBanner'));
+    const user = auth.currentUser;
+    if (!user) return;
+    $('resendBtn').disabled = true;
+    try { await sendEmailVerification(user); banner($('verifyBanner'), 'Verification email sent again.', true); }
+    catch (err) { banner($('verifyBanner'), friendlyError(err)); }
+    setTimeout(() => $('resendBtn').disabled = false, 30000);
+  };
+
+  function setSignedOutUI() {
+    $('openLogin').classList.remove('hidden');
+    $('profileMenuWrap').classList.add('hidden');
+  }
+
+  function render(user) {
+    window.decaCurrentUser = user;
+    if (!user) {
+      setSignedOutUI();
+      if (pendingMsg) { setMode('login'); openModal('auth'); banner($('banner'), pendingMsg); pendingMsg = ''; }
+      return;
+    }
+    if (!isDistrict(user.email)) {
+      pendingMsg = 'Only @' + DOMAIN + ' accounts can use DECA Mart.';
+      signOut(auth);
+      return;
+    }
+    if (!user.emailVerified) {
+      setSignedOutUI();
+      $('verifyEmail').textContent = user.email;
+      clear($('verifyBanner'));
+      openModal('verify');
+      return;
+    }
+
+    const name = displayName(user), first = name.split(' ')[0];
+    closeModal();
+    $('openLogin').classList.add('hidden');
+    $('profileMenuWrap').classList.remove('hidden');
+    $('navAvatar').textContent = initials(name);
+    $('navName').textContent = first;
+    $('menuName').textContent = name;
+    $('menuEmail').textContent = user.email;
+  }
+
+  onAuthStateChanged(auth, render);
+  setMode('login');
   </script>
+
 </body>
 </html>

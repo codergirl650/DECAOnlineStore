@@ -1,1 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Employees | DECA Cart</title>
+<style>
+:root{--navy:#0f2a4a;--blue:#1d5fd6;--blue-dark:#16468f;--bg:#f5f7fa;--border:#e3e7ee;--text:#1a2436;--muted:#5b6675}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);background:#fff;line-height:1.5}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+.hidden{display:none!important}
 
+/* Header */
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 48px;border-bottom:1px solid var(--border)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;color:var(--navy)}
+.logo-mark{width:12px;height:12px;background:var(--navy);display:inline-block;flex-shrink:0}
+nav{display:flex;gap:36px}
+nav a{font-size:.95rem;font-weight:500}
+nav a.active{color:var(--blue);font-weight:600}
+nav a:hover{color:var(--blue)}
+.header-actions{display:flex;align-items:center;gap:14px}
+.cart-btn{background:#eef4ff;color:var(--blue-dark);padding:9px 16px;border-radius:8px;font-weight:600;font-size:.9rem;border:1px solid #d9e6fb}
+.login-btn{padding:9px 18px;border-radius:8px;border:1px solid #d7dbe2;background:#fff;font-weight:600;font-size:.9rem;color:var(--text)}
+.login-btn:hover{border-color:var(--blue)}
+
+/* Page hero */
+.page-hero{background:var(--bg);padding:70px 48px 80px;text-align:center}
+.eyebrow{display:inline-block;background:#e7edf7;color:var(--navy);font-size:.72rem;font-weight:700;letter-spacing:.04em;padding:6px 14px;border-radius:20px;margin-bottom:22px}
+.page-hero h1{font-size:3rem;line-height:1.1;font-weight:800;color:var(--navy);margin-bottom:18px}
+.page-hero h1 span{color:var(--blue)}
+.page-hero p{font-size:1.05rem;color:var(--muted);max-width:56ch;margin:0 auto}
+
+/* Team */
+.team{padding:80px 48px 90px}
+.team-head{text-align:center;margin-bottom:44px}
+.section-eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.05em;color:var(--blue);margin-bottom:14px}
+.team-head h2{font-size:2.1rem;font-weight:800;color:var(--navy)}
+.team-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.emp-card{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
+.emp-card:hover{box-shadow:0 8px 24px rgba(15,42,74,.1);transform:translateY(-2px)}
+.emp-photo{width:100%;aspect-ratio:1/1;background:linear-gradient(135deg,#dfe6f0,#c9d4e4);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.emp-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.emp-initials{font-size:3rem;font-weight:800;color:var(--navy);opacity:.55}
+.emp-body{padding:24px 26px 28px;text-align:left}
+.emp-body h3{font-size:1.15rem;font-weight:700;color:var(--navy)}
+.emp-role{font-size:.88rem;color:var(--blue);font-weight:600;margin-bottom:12px}
+.emp-bio{font-size:.92rem;color:var(--muted)}
+
+/* CTA */
+.cta{padding:0 48px 90px}
+.cta-card{max-width:1200px;margin:0 auto;background:var(--navy);border-radius:14px;padding:48px;display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.cta-card h2{color:#fff;font-size:1.6rem;font-weight:800;margin-bottom:6px}
+.cta-card p{color:#c9d4e4;font-size:.95rem;max-width:52ch}
+.btn-light{background:#fff;color:var(--navy);padding:14px 24px;border-radius:8px;font-weight:600;font-size:.95rem;border:none}
+.btn-light:hover{background:#eef4ff}
+
+/* Footer */
+footer{border-top:1px solid var(--border);padding:60px 48px 28px}
+.footer-top{max-width:1300px;margin:0 auto 40px;display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.footer-brand p{color:var(--muted);max-width:34ch;margin-top:12px;font-size:.92rem}
+.footer-cols{display:flex;gap:80px}
+.footer-col h4{font-size:.8rem;font-weight:700;letter-spacing:.04em;color:var(--navy);margin-bottom:16px}
+.footer-col a{display:block;color:var(--muted);font-size:.92rem;margin-bottom:12px}
+.footer-bottom{max-width:1300px;margin:0 auto;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:.85rem;color:var(--muted)}
+.powered-by{display:flex;align-items:center;gap:8px;color:var(--navy);font-weight:700}
+
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+@media(max-width:1000px){.team-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){
+header{padding:16px 20px}nav{display:none}
+.page-hero{padding:50px 20px 60px}.page-hero h1{font-size:2.2rem}
+.team{padding:60px 20px}.cta{padding:0 20px 60px}.cta-card{padding:32px 24px}
+footer{padding:40px 20px 24px}.footer-top{flex-direction:column}.footer-cols{gap:40px}
+.footer-bottom{flex-direction:column;gap:10px;align-items:flex-start}
+}
+@media(max-width:600px){.team-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo"><span class="logo-mark"></span>DECA Cart</a>
+  <nav aria-label="Main">
+    <a href="missionHistory.html">Mission</a>
+    <a href="inventory.html">Inventory</a>
+    <a href="employee.html" class="active">Our Employees</a>
+    <a href="faq.html">FAQ</a>
+    <a href="calendar.html">Calendar</a>
+    <a href="credit.html">Credit</a>
+    <a href="trackerOrder.html">Track Order</a>
+  </nav>
+  <div class="header-actions">
+    <a href="#" class="cart-btn">🛒 Cart (0)</a>
+    <a href="index.html" class="login-btn">Log In</a>
+  </div>
+</header>
+
+<section class="page-hero">
+  <span class="eyebrow">MEET THE TEAM</span>
+  <h1>The students behind <span>DECA Mart</span></h1>
+  <p>Every product, price, and pickup is handled by DECA students. Get to know the people running your school store.</p>
+</section>
+
+<section class="team">
+  <div class="team-head">
+    <div class="section-eyebrow">OUR EMPLOYEES</div>
+    <h2>Run by students, for students</h2>
+  </div>
+  <div class="team-grid" id="teamGrid"></div>
+</section>
+
+
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo"><span class="logo-mark"></span>DECA Cart</div>
+      <p>Connecting students with quality convenience. Shop our curated catalog built entirely by and for students.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col"><h4>EXPLORE</h4><a href="inventory.html">All Products</a><a href="#">New Arrivals</a><a href="#">DECA Apparel</a></div>
+      <div class="footer-col"><h4>ABOUT US</h4><a href="missionHistory.html">Our Mission</a><a href="employee.html">Meet the Team</a><a href="#">Contact DECA</a></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 DECA Cart. All Rights Reserved. Prepared by local DECA High School Chapter.</span>
+    <span class="powered-by">Powered by DECA <span class="logo-mark"></span></span>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   EDIT YOUR TEAM HERE — this is the only part you need to change.
+
+   Each employee is one block. To add a person, copy a block and paste it
+   in the list. To remove one, delete the block.
+
+   name   : full name
+   role   : job title shown under the name
+   bio    : a short paragraph about them
+   photo  : path to their picture, e.g. "images/employees/jane-smith.jpg"
+            Leave it as "" to show a clean initials placeholder instead.
+            Tip: use square photos (e.g. 800x800) so nothing gets cropped.
+   ===================================================================== */
+const EMPLOYEES = [
+  {
+    name: "Sonu Rao",
+    role: "Developer",
+    bio: "Replace this with a short bio. Share their grade, what they do for DECA Mart, and something fun, like a favorite snack from the store.",
+    photo: ""
+  },
+  {
+    name: "Employee Name",
+    role: "Marketing Director",
+    bio: "Replace this with a short bio. Mention their DECA events, social media or design work, and what they love about the chapter.",
+    photo: ""
+  },
+  {
+    name: "Employee Name",
+    role: "Finance Lead",
+    bio: "Replace this with a short bio. Explain how they track sales, manage the budget, and help fund competition travel.",
+    photo: ""
+  },
+  {
+    name: "Employee Name",
+    role: "Inventory Coordinator",
+    bio: "Replace this with a short bio. Describe how they keep shelves stocked and make sure popular items never run out.",
+    photo: ""
+  },
+  {
+    name: "Employee Name",
+    role: "Customer Experience",
+    bio: "Replace this with a short bio. Talk about helping students at the counter and getting orders out fast.",
+    photo: ""
+  },
+  {
+    name: "Employee Name",
+    role: "Web Developer",
+    bio: "Replace this with a short bio. Share what they built for the DECA Cart site and the tools they like to use.",
+    photo: ""
+  }
+];
+/* ===================== end of editable section ===================== */
+
+const grid = document.getElementById('teamGrid');
+
+function initials(name) {
+  const p = name.split(' ').filter(Boolean);
+  return ((p[0] || '?')[0] + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase();
+}
+
+function makeCard(e) {
+  const card = document.createElement('article');
+  card.className = 'emp-card';
+
+  const photo = document.createElement('div');
+  photo.className = 'emp-photo';
+
+  const showInitials = () => {
+    photo.textContent = '';
+    const s = document.createElement('span');
+    s.className = 'emp-initials';
+    s.textContent = initials(e.name);
+    photo.appendChild(s);
+  };
+
+  if (e.photo) {
+    const img = document.createElement('img');
+    img.src = e.photo;
+    img.alt = 'Photo of ' + e.name;
+    img.loading = 'lazy';
+    img.onerror = showInitials; // broken path falls back to initials
+    photo.appendChild(img);
+  } else {
+    showInitials();
+  }
+
+  const body = document.createElement('div');
+  body.className = 'emp-body';
+  const h = document.createElement('h3'); h.textContent = e.name;
+  const r = document.createElement('div'); r.className = 'emp-role'; r.textContent = e.role;
+  const b = document.createElement('p'); b.className = 'emp-bio'; b.textContent = e.bio;
+  body.append(h, r, b);
+
+  card.append(photo, body);
+  return card;
+}
+
+EMPLOYEES.forEach(e => grid.appendChild(makeCard(e)));
+</script>
+<script src="cart.js"></script>
+</body>
+</html>

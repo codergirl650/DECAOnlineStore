@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DECA Cart</title>
+<title>Lake Travis DECA Cart</title>
 <style>
 :root{--navy:#0f2a4a;--blue:#1d5fd6;--blue-dark:#16468f;--bg:#f5f7fa;--border:#e3e7ee;--text:#1a2436;--muted:#5b6675;--error:#c0362c}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -14,8 +14,9 @@ button{font-family:inherit;cursor:pointer}
 
 /* Header */
 header{display:flex;align-items:center;justify-content:space-between;padding:18px 48px;border-bottom:1px solid var(--border);position:relative}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;color:var(--navy)}
-.logo-mark{width:12px;height:12px;background:var(--navy);display:inline-block;flex-shrink:0}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.15rem;color:var(--navy);letter-spacing:.02em}
+.logo-deca{display:inline-flex;align-items:center;font-weight:900;letter-spacing:.05em}
+.logo-deca .diamond{display:inline-block;width:10px;height:10px;background:var(--blue);transform:rotate(45deg);margin:0 2px;}
 nav{display:flex;gap:36px}
 nav a{font-size:.95rem;font-weight:500}
 nav a.active{color:var(--blue);font-weight:600}
@@ -47,7 +48,8 @@ nav a.active{color:var(--blue);font-weight:600}
 .btn-primary{background:var(--navy);color:#fff;padding:14px 24px;border-radius:8px;font-weight:600;font-size:.95rem;border:none}
 .btn-primary:hover{background:var(--blue-dark)}
 .btn-secondary{background:#fff;color:var(--text);padding:14px 24px;border-radius:8px;font-weight:600;font-size:.95rem;border:1px solid #d7dbe2}
-.hero-image{width:100%;aspect-ratio:4/3;border-radius:14px;background:linear-gradient(135deg,#dfe6f0,#c9d4e4)}
+.hero-image{width:100%;aspect-ratio:4/3;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(15,42,74,0.12);border:1px solid var(--border)}
+.hero-image img{width:100%;height:100%;object-fit:cover;display:block}
 
 /* Profile section */
 .account{padding:60px 48px 0}
@@ -78,7 +80,6 @@ footer{border-top:1px solid var(--border);padding:60px 48px 28px}
 .footer-col h4{font-size:.8rem;font-weight:700;letter-spacing:.04em;color:var(--navy);margin-bottom:16px}
 .footer-col a{display:block;color:var(--muted);font-size:.92rem;margin-bottom:12px}
 .footer-bottom{max-width:1300px;margin:0 auto;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:.85rem;color:var(--muted)}
-.powered-by{display:flex;align-items:center;gap:8px;color:var(--navy);font-weight:700}
 
 /* Login modal */
 .overlay{position:fixed;inset:0;background:rgba(15,42,74,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50;overflow-y:auto}
@@ -117,9 +118,12 @@ footer{padding:40px 20px 24px}.footer-top{flex-direction:column}.footer-cols{gap
 <body>
 
 <header>
+  <a href="#top" class="logo">
+    <span class="logo-deca">DECA<span class="diamond"></span>CART</span>
+  </a>
+ 
 
-  <a href="#top" class="logo"><span class="logo-mark"></span>DECA Cart</a>
- <nav class="nav" aria-label="Main">
+  <nav class="nav" aria-label="Main">
       <a href="missionHistory.html">Mission</a>
       <a href="inventory.html">Inventory</a>
       <a href="employee.html">Our Employees</a>
@@ -127,8 +131,7 @@ footer{padding:40px 20px 24px}.footer-top{flex-direction:column}.footer-cols{gap
       <a href="calendar.html">Calendar</a>
       <a href="credit.html">Credit</a>
       <a href="trackerOrder.html">Track Order</a>
- 
-    </nav>
+  </nav>
   <div class="header-actions">
     <a href="#" class="cart-btn">🛒 Cart (0)</a>
     <button class="login-btn" id="openLogin">Log In</button>
@@ -148,15 +151,17 @@ footer{padding:40px 20px 24px}.footer-top{flex-direction:column}.footer-cols{gap
 <section class="hero" id="top">
   <div class="hero-grid">
     <div class="hero-copy">
-      <span class="eyebrow">THE STUDENT BUSINESS HUB</span>
-      <h1 id="heroTitle">DECA Cart to <span>DECA Mart</span></h1>
-      <p>Your official high school store, now online. Browse snacks, quick drinks, modern school supplies, and exclusive merchandise from anywhere on campus. Order online, pick up in minutes.</p>
+      <span class="eyebrow">LAKE TRAVIS HIGH SCHOOL DECA</span>
+      <h1 id="heroTitle">Lake Travis <span>DECA CART</span></h1>
+      <p>Welcome to DECA Cart, the official online storefront for Lake Travis High School’s student-run enterprise. Browse snacks, drinks, school supplies, and exclusive LT DECA apparel. Order online with your LTISD account and pick up at our campus counter in minutes!</p>
       <div class="hero-ctas">
         <button class="btn-primary">Shop the Store</button>
         <button class="btn-secondary">Learn More</button>
       </div>
     </div>
-    <div class="hero-image" role="img" aria-label="Photo of the DECA Mart store interior"></div>
+    <div class="hero-image">
+      <img src="IMG_8806.jpg" alt="Lake Travis DECA Mart storefront entrance">
+    </div>
   </div>
 </section>
 
@@ -166,7 +171,7 @@ footer{padding:40px 20px 24px}.footer-top{flex-direction:column}.footer-cols{gap
     <div class="account-info">
       <h2 id="accName"></h2>
       <p id="accEmail"></p>
-      <span class="badge">✓ Verified student account</span>
+      <span class="badge">✓ Verified LTISD student account</span>
     </div>
     <div class="account-meta">
       <div><span>Member since</span><strong id="accSince"></strong></div>
@@ -178,29 +183,28 @@ footer{padding:40px 20px 24px}.footer-top{flex-direction:column}.footer-cols{gap
 </section>
 
 <section class="features">
-  <div class="features-eyebrow">WHY SUPPORT DECA CART?</div>
-  <h2>More than just a store</h2>
+  <div class="features-eyebrow">WHY SUPPORT LAKE TRAVIS DECA?</div>
+  <h2>More than just a campus store</h2>
   <div class="feature-grid">
-    <div class="feature-card"><div class="feature-icon">👥</div><h3>100% Student Operated</h3><p>DECA students manage pricing, logistics, design, and stock. Every purchase supports real-world entrepreneurial education.</p></div>
-    <div class="feature-card"><div class="feature-icon">🕒</div><h3>Lightning-Fast Pickups</h3><p>Order between classes or during study hall — we prep your orders instantly for quick pickup at the main DECA Mart counter.</p></div>
-    <div class="feature-card"><div class="feature-icon">🏅</div><h3>Funding Student Success</h3><p>Proceeds directly fund DECA competition travel, scholarship opportunities, leadership conferences, and career preparation.</p></div>
+    <div class="feature-card"><div class="feature-icon">👥</div><h3>100% Student Operated</h3><p>Lake Travis DECA students manage inventory, pricing, marketing, and point-of-sale operations—gaining hands-on, real-world business experience.</p></div>
+    <div class="feature-card"><div class="feature-icon">🕒</div><h3>Lightning-Fast Pickups</h3><p>Order between classes or during advisory—our student staff preps your items instantly for quick pickup right at the DECA Mart counter.</p></div>
+    <div class="feature-card"><div class="feature-icon">🏅</div><h3>Funding Student Success</h3><p>All proceeds directly support Lake Travis DECA competition travel, state and international conferences, leadership training, and scholarships.</p></div>
   </div>
 </section>
 
 <footer>
   <div class="footer-top">
     <div class="footer-brand">
-      <div class="logo"><span class="logo-mark"></span>DECA Cart</div>
-      <p>Connecting students with quality convenience. Shop our curated catalog built entirely by and for students.</p>
+      <div class="logo"><span class="logo-deca">DECA<span class="diamond" style="width:8px;height:8px;"></span>MART</span></div>
+      <p>Connecting Lake Travis High School students with quality convenience and empowering future business leaders.</p>
     </div>
     <div class="footer-cols">
-      <div class="footer-col"><h4>EXPLORE</h4><a href="#">All Products</a><a href="#">New Arrivals</a><a href="#">DECA Apparel</a></div>
-      <div class="footer-col"><h4>ABOUT US</h4><a href="#">Our Mission</a><a href="#">Meet the Team</a><a href="#">Contact DECA</a></div>
+      <div class="footer-col"><h4>EXPLORE</h4><a href="#">All Products</a><a href="#">New Arrivals</a><a href="#">LT Spirit Gear</a></div>
+      <div class="footer-col"><h4>ABOUT US</h4><a href="#">Our Mission</a><a href="#">Meet the Team</a><a href="#">Contact Chapter</a></div>
     </div>
   </div>
   <div class="footer-bottom">
-    <span>© 2026 DECA Cart. All Rights Reserved. Prepared by local DECA High School Chapter.</span>
-    <span class="powered-by">Powered by DECA <span class="logo-mark"></span></span>
+    <span>© 2026 Lake Travis DECA Mart. All Rights Reserved. Lake Travis High School Chapter.</span>
   </div>
 </footer>
 
@@ -208,11 +212,11 @@ footer{padding:40px 20px 24px}.footer-top{flex-direction:column}.footer-cols{gap
 <div class="overlay hidden" id="overlay">
   <div class="card" role="dialog" aria-modal="true">
     <button class="close" id="closeModal" aria-label="Close">×</button>
-    <div class="logo"><span class="logo-mark"></span>DECA Cart</div>
+    <div class="logo"><span class="logo-deca">DECA<span class="diamond" style="width:8px;height:8px;"></span>MART</span></div>
 
     <div id="authView">
       <h1 id="formTitle">Welcome back</h1>
-      <p class="sub" id="formSub">Sign in with your LTISD email to order from the DECA Mart counter.</p>
+      <p class="sub" id="formSub">Sign in with your LTISD email to order from the Lake Travis DECA Mart counter.</p>
       <div class="banner" id="banner"></div>
       <form id="authForm" novalidate>
         <div id="nameField" class="hidden">
@@ -354,7 +358,7 @@ $('authForm').addEventListener('submit', async e => {
       const cred = await createUserWithEmailAndPassword(auth, email, pass);
       await updateProfile(cred.user, { displayName: name });
       await sendEmailVerification(cred.user);
-      render(cred.user); // refresh with the new display name
+      render(cred.user);
     } else {
       await signInWithEmailAndPassword(auth, email, pass);
     }
@@ -396,17 +400,18 @@ function setSignedOutUI() {
   $('openLogin').classList.remove('hidden');
   $('profileMenuWrap').classList.add('hidden');
   $('account').classList.add('hidden');
-  $('heroTitle').innerHTML = 'DECA Cart to <span>DECA Mart</span>';
+  $('heroTitle').innerHTML = 'Lake Travis <span>DECA Mart</span>';
 }
 
 function render(user) {
+  window.decaCurrentUser = user;
   if (!user) {
     setSignedOutUI();
     if (pendingMsg) { setMode('login'); openModal('auth'); banner($('banner'), pendingMsg); pendingMsg = ''; }
     return;
   }
   if (!isDistrict(user.email)) {
-    pendingMsg = 'Only @' + DOMAIN + ' accounts can use DECA Cart.';
+    pendingMsg = 'Only @' + DOMAIN + ' accounts can use DECA Mart.';
     signOut(auth);
     return;
   }
@@ -418,7 +423,6 @@ function render(user) {
     return;
   }
 
-  // Verified: show profile everywhere
   const name = displayName(user), first = name.split(' ')[0];
   closeModal();
   $('openLogin').classList.add('hidden');
@@ -436,5 +440,6 @@ function render(user) {
 onAuthStateChanged(auth, render);
 setMode('login');
 </script>
+<script src="cart.js"></script>
 </body>
 </html>
