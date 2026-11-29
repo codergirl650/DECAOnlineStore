@@ -536,7 +536,6 @@
       <a href="faq.html">FAQ</a>
       <a href="calendar.html">Calendar</a>
       <a href="credit.html">Credit</a>
-      <a href="trackerOrder.html">Track Order</a>
     </nav>
 
     <div class="header-actions">
@@ -560,7 +559,7 @@
     <div class="inv-hero-inner">
       <span class="eyebrow">LIVE CAMPUS STORE INVENTORY</span>
       <h1>DECA Mart Catalog</h1>
-      <p>Browse real-time availability of snacks, cold drinks, school supplies, and official Lake Travis High School DECA spirit gear.</p>
+      <p>Browse real-time availability of snacks, cold drinks, and official Lake Travis High School DECA spirit gear.</p>
     </div>
   </section>
 
@@ -570,8 +569,8 @@
       <button class="tab-btn active" data-category="All">All Items</button>
       <button class="tab-btn" data-category="Snacks">Snacks</button>
       <button class="tab-btn" data-category="Drinks">Drinks</button>
-      <button class="tab-btn" data-category="Supplies">School Supplies</button>
-      <button class="tab-btn" data-category="Apparel">LT Spirit Gear</button>
+      <!-- <button class="tab-btn" data-category="Supplies">School Supplies</button> -->
+      <!-- <button class="tab-btn" data-category="Apparel">LT Spirit Gear</button> -->
     </div>
 
     <div class="search-sort">
@@ -644,16 +643,16 @@
       </div>
       <div class="footer-cols">
         <div class="footer-col">
-          <h4>EXPLORE</h4>
+          <!-- <h4>EXPLORE</h4>
           <a href="inventory.html">All Products</a>
           <a href="inventory.html">New Arrivals</a>
-          <a href="inventory.html">LT Spirit Gear</a>
+          <a href="inventory.html">LT Spirit Gear</a> -->
         </div>
         <div class="footer-col">
-          <h4>ABOUT US</h4>
+          <!-- <h4>ABOUT US</h4>
           <a href="missionHistory.html">Our Mission</a>
           <a href="employee.html">Meet the Team</a>
-          <a href="faq.html">Contact Chapter</a>
+          <a href="faq.html">Contact Chapter</a> -->
         </div>
       </div>
     </div>
@@ -710,19 +709,47 @@
   <!-- Inventory & Cart Logic -->
   <script>
     const INVENTORY = [
-      { id: 1, name: "Takis Fuego (1.2 oz)", category: "Snacks", price: 1.50, stock: 24, emoji: "🌶️", desc: "Rolled tortilla chips with intense chili pepper and lime flavor." },
-      { id: 2, name: "Cheddar Goldfish Bag", category: "Snacks", price: 1.25, stock: 18, emoji: "🧀", desc: "Baked snack crackers made with real cheddar cheese." },
+      { id: 1, name: "Takis Fuego (1.2 oz)", category: "Snacks", price: 1.00, stock: 24, emoji: "🌶️", desc: "Rolled tortilla chips with intense chili pepper and lime flavor." },
+      { id: 2, name: "Cheddar Goldfish Bag", category: "Snacks", price: 1.00, stock: 18, emoji: "🧀", desc: "Baked snack crackers made with real cheddar cheese." },
       { id: 3, name: "Chocolate Chip Muffin", category: "Snacks", price: 2.00, stock: 4, emoji: "🧁", desc: "Freshly stocked bakery-style chocolate chip muffin." },
-      { id: 4, name: "Gatorade Cool Blue (20 oz)", category: "Drinks", price: 2.25, stock: 15, emoji: "🥤", desc: "Chilled electrolyte sports drink to recharge between periods." },
+      { id: 4, name: "Gatorade Cool Blue (20 oz)", category: "Drinks", price: 2.00, stock: 15, emoji: "🥤", desc: "Chilled electrolyte sports drink to recharge between periods." },
       { id: 5, name: "Sparkling Ice Black Raspberry", category: "Drinks", price: 2.00, stock: 11, emoji: "🫐", desc: "Zero-sugar sparkling mountain spring water with natural fruit flavor." },
       { id: 6, name: "Purified Bottled Water", category: "Drinks", price: 1.00, stock: 36, emoji: "💧", desc: "Cold 16.9 fl oz purified drinking water." },
-      { id: 7, name: "Scantron 882-E Pack (2)", category: "Supplies", price: 1.00, stock: 40, emoji: "📝", desc: "Official 100-question testing forms ready for exam days." },
-      { id: 8, name: "Ticonderoga #2 Pencils (4 ct)", category: "Supplies", price: 1.50, stock: 14, emoji: "✏️", desc: "Pre-sharpened cedar pencils with latex-free erasers." },
-      { id: 9, name: "College-Ruled Spiral Notebook", category: "Supplies", price: 2.50, stock: 0, emoji: "📓", desc: "70-sheet single-subject spiral notebook in Cavalier Red or Navy." },
-      { id: 10, name: "LT DECA Chapter Hoodie", category: "Apparel", price: 32.00, stock: 6, emoji: "🧥", desc: "Heavyweight fleece pullover featuring embroidered LT DECA diamond crest." },
-      { id: 11, name: "Cavalier Spirit Crewneck Tee", category: "Apparel", price: 18.00, stock: 12, emoji: "👕", desc: "Soft 100% cotton tee in Lake Travis Red with gold screenprint." },
-      { id: 12, name: "DECA Diamond Lanyard", category: "Apparel", price: 5.00, stock: 22, emoji: "🎗️", desc: "Woven breakaway lanyard with metal keyring and ID badge clip." }
+      { id: 7, name: "Cup Noodles Ramen", category: "Snacks", price: 1.75, stock: 20, emoji: "🍜", desc: "Instant noodle soup cup ready with hot water." },
+      { id: 8, name: "Alani Nu Energy Drink (12 oz)", category: "Drinks", price: 4.00, stock: 14, emoji: "⚡", desc: "Sugar-free energy drink with 200mg of caffeine." },
+      { id: 9, name: "KitKat Bar", category: "Candy", price: 2.00, stock: 22, emoji: "🍫", desc: "Crisp wafer fingers covered in smooth milk chocolate." },
+      { id: 10, name: "Hershey's Milk Chocolate Bar", category: "Candy", price: 2.00, stock: 25, emoji: "🍫", desc: "Classic creamy milk chocolate bar." },
+      { id: 11, name: "Skittles Original", category: "Candy", price: 2.00, stock: 19, emoji: "🌈", desc: "Bite-sized chewy candies in assorted fruit flavors." },
+      { id: 12, name: "Nerds Gummy Clusters", category: "Candy", price: 2.00, stock: 16, emoji: "🍬", desc: "Crunchy, tangy Nerds surrounding a sweet gummy center." },
+      { id: 13, name: "Doritos Nacho Cheese", category: "Snacks", price: 1.00, stock: 28, emoji: "🔺", desc: "Crunchy tortilla chips packed with bold nacho cheese flavor." },
+      { id: 14, name: "Doritos Cool Ranch", category: "Snacks", price: 1.00, stock: 24, emoji: "💠", desc: "Crispy tortilla chips seasoned with zesty cool ranch." },
+      { id: 15, name: "Mint Chewing Gum", category: "Candy", price: 3.00, stock: 30, emoji: "🍃", desc: "Refreshing sugar-free mint gum pack." },
+      { id: 16, name: "Cheetos Crunchy", category: "Snacks", price: 3.00, stock: 21, emoji: "🧀", desc: "Crunchy corn puffs made with real cheddar cheese." },
+      { id: 17, name: "Flamin' Hot Cheetos", category: "Snacks", price: 3.00, stock: 26, emoji: "🔥", desc: "Crunchy cheese snacks with a spicy, fiery kick." },
+      { id: 18, name: "Starbucks Frappuccino (13.7 oz)", category: "Drinks", price: 3.50, stock: 12, emoji: "☕", desc: "Chilled creamy coffee drink in a glass bottle." },
+      { id: 19, name: "Arizona Iced Tea (23 oz)", category: "Drinks", price: 2.00, stock: 18, emoji: "🧋", desc: "Refreshing brewed iced tea with lemon or green tea flavor." },
+      { id: 20, name: "Sour Punch Straws", category: "Candy", price: 2.00, stock: 20, emoji: "🍭", desc: "Soft and chewy fruit-flavored straws coated in sour sugar." },
+      { id: 21, name: "Monster Energy (16 oz)", category: "Drinks", price: 4.00, stock: 15, emoji: "🔋", desc: "Carbonated energy drink for a strong caffeine boost." },
+      { id: 22, name: "Red Bull Energy Drink (8.4 oz)", category: "Drinks", price: 4.00, stock: 16, emoji: "🐂", desc: "Lightly carbonated energy drink to vitalize body and mind." },
+      { id: 23, name: "Snyder's Mini Pretzels", category: "Snacks", price: 1.00, stock: 22, emoji: "🥨", desc: "Crunchy, oven-baked bite-sized salted pretzels." },
+      { id: 24, name: "Lay's Classic Potato Chips", category: "Snacks", price: 1.00, stock: 25, emoji: "🥔", desc: "Crispy, lightly salted classic potato chips." },
+      { id: 25, name: "Popchips Sea Salt", category: "Snacks", price: 1.00, stock: 14, emoji: "🍿", desc: "Never-fried popped potato chips with a light crunch." },
+      { id: 26, name: "Twizzlers Strawberry Twists", category: "Candy", price: 2.00, stock: 19, emoji: "🍓", desc: "Chewy strawberry-flavored licorice twists." },
+      { id: 27, name: "Sour Patch Kids", category: "Candy", price: 2.00, stock: 23, emoji: "🍋", desc: "Soft fruit gummies that start sour and turn sweet." },
+      { id: 28, name: "Reese's Peanut Butter Cups", category: "Candy", price: 2.00, stock: 27, emoji: "🥜", desc: "Smooth peanut butter wrapped in rich milk chocolate." },
+      { id: 29, name: "M&M's Milk Chocolate", category: "Candy", price: 2.00, stock: 24, emoji: "🔵", desc: "Bite-sized milk chocolate candies in a colorful candy shell." },
+      { id: 30, name: "Peanut M&M's", category: "Candy", price: 2.00, stock: 20, emoji: "🟡", desc: "Roasted peanuts coated in milk chocolate and a crisp shell." },
+      { id: 31, name: "Crunch Bar", category: "Candy", price: 2.00, stock: 18, emoji: "🍫", desc: "Creamy milk chocolate packed with crisped rice." },
+      { id: 32, name: "Whoppers Malted Milk Balls", category: "Candy", price: 3.00, stock: 15, emoji: "🟤", desc: "Crunchy malted milk centers covered in chocolatey coating." }
     ];
+
+      // { id: 7, name: "Scantron 882-E Pack (2)", category: "Supplies", price: 1.00, stock: 40, emoji: "📝", desc: "Official 100-question testing forms ready for exam days." },
+      // { id: 8, name: "Ticonderoga #2 Pencils (4 ct)", category: "Supplies", price: 1.50, stock: 14, emoji: "✏️", desc: "Pre-sharpened cedar pencils with latex-free erasers." },
+      // { id: 9, name: "College-Ruled Spiral Notebook", category: "Supplies", price: 2.50, stock: 0, emoji: "📓", desc: "70-sheet single-subject spiral notebook in Cavalier Red or Navy." },
+      // { id: 10, name: "LT DECA Chapter Hoodie", category: "Apparel", price: 32.00, stock: 6, emoji: "🧥", desc: "Heavyweight fleece pullover featuring embroidered LT DECA diamond crest." },
+      // { id: 11, name: "Cavalier Spirit Crewneck Tee", category: "Apparel", price: 18.00, stock: 12, emoji: "👕", desc: "Soft 100% cotton tee in Lake Travis Red with gold screenprint." },
+      // { id: 12, name: "DECA Diamond Lanyard", category: "Apparel", price: 5.00, stock: 22, emoji: "🎗️", desc: "Woven breakaway lanyard with metal keyring and ID badge clip." }
+    
 
     let activeCategory = "All";
     let searchQuery = "";

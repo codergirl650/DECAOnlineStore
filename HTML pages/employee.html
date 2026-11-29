@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Our Employees | DECA Cart</title>
+<title>Our Employees | Lake Travis DECA Cart</title>
 <style>
-:root{--navy:#0f2a4a;--blue:#1d5fd6;--blue-dark:#16468f;--bg:#f5f7fa;--border:#e3e7ee;--text:#1a2436;--muted:#5b6675}
+:root{--navy:#0f2a4a;--blue:#1d5fd6;--blue-dark:#16468f;--bg:#f5f7fa;--border:#e3e7ee;--text:#1a2436;--muted:#5b6675;--error:#c0362c}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);background:#fff;line-height:1.5}
 a{text-decoration:none;color:inherit}
@@ -13,17 +13,28 @@ button{font-family:inherit;cursor:pointer}
 .hidden{display:none!important}
 
 /* Header */
-header{display:flex;align-items:center;justify-content:space-between;padding:18px 48px;border-bottom:1px solid var(--border)}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;color:var(--navy)}
-.logo-mark{width:12px;height:12px;background:var(--navy);display:inline-block;flex-shrink:0}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 48px;border-bottom:1px solid var(--border);position:relative}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.15rem;color:var(--navy);letter-spacing:.02em}
+.logo-deca{display:inline-flex;align-items:center;font-weight:900;letter-spacing:.05em}
+.logo-deca .diamond{display:inline-block;width:10px;height:10px;background:var(--blue);transform:rotate(45deg);margin:0 2px;}
 nav{display:flex;gap:36px}
 nav a{font-size:.95rem;font-weight:500}
 nav a.active{color:var(--blue);font-weight:600}
-nav a:hover{color:var(--blue)}
 .header-actions{display:flex;align-items:center;gap:14px}
 .cart-btn{background:#eef4ff;color:var(--blue-dark);padding:9px 16px;border-radius:8px;font-weight:600;font-size:.9rem;border:1px solid #d9e6fb}
 .login-btn{padding:9px 18px;border-radius:8px;border:1px solid #d7dbe2;background:#fff;font-weight:600;font-size:.9rem;color:var(--text)}
 .login-btn:hover{border-color:var(--blue)}
+
+/* Profile menu */
+.profile{position:relative}
+.profile-btn{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #d7dbe2;border-radius:999px;padding:4px 14px 4px 4px;font-weight:600;font-size:.9rem;color:var(--text)}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;flex-shrink:0}
+.menu{position:absolute;right:0;top:calc(100% + 8px);width:240px;background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:0 8px 24px rgba(15,42,74,.12);padding:8px;z-index:20}
+.menu-head{padding:10px 12px;border-bottom:1px solid var(--border);margin-bottom:6px}
+.menu-head strong{display:block;font-size:.92rem;color:var(--navy)}
+.menu-head span{font-size:.8rem;color:var(--muted);word-break:break-all}
+.menu a,.menu button{display:block;width:100%;text-align:left;padding:9px 12px;border:none;background:none;border-radius:8px;font-size:.9rem;color:var(--text)}
+.menu a:hover,.menu button:hover{background:var(--bg)}
 
 /* Page hero */
 .page-hero{background:var(--bg);padding:70px 48px 80px;text-align:center}
@@ -48,23 +59,33 @@ nav a:hover{color:var(--blue)}
 .emp-role{font-size:.88rem;color:var(--blue);font-weight:600;margin-bottom:12px}
 .emp-bio{font-size:.92rem;color:var(--muted)}
 
-/* CTA */
-.cta{padding:0 48px 90px}
-.cta-card{max-width:1200px;margin:0 auto;background:var(--navy);border-radius:14px;padding:48px;display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
-.cta-card h2{color:#fff;font-size:1.6rem;font-weight:800;margin-bottom:6px}
-.cta-card p{color:#c9d4e4;font-size:.95rem;max-width:52ch}
-.btn-light{background:#fff;color:var(--navy);padding:14px 24px;border-radius:8px;font-weight:600;font-size:.95rem;border:none}
-.btn-light:hover{background:#eef4ff}
-
 /* Footer */
 footer{border-top:1px solid var(--border);padding:60px 48px 28px}
 .footer-top{max-width:1300px;margin:0 auto 40px;display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
 .footer-brand p{color:var(--muted);max-width:34ch;margin-top:12px;font-size:.92rem}
-.footer-cols{display:flex;gap:80px}
-.footer-col h4{font-size:.8rem;font-weight:700;letter-spacing:.04em;color:var(--navy);margin-bottom:16px}
-.footer-col a{display:block;color:var(--muted);font-size:.92rem;margin-bottom:12px}
 .footer-bottom{max-width:1300px;margin:0 auto;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:.85rem;color:var(--muted)}
-.powered-by{display:flex;align-items:center;gap:8px;color:var(--navy);font-weight:700}
+
+/* Login modal */
+.overlay{position:fixed;inset:0;background:rgba(15,42,74,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50;overflow-y:auto}
+.card{width:100%;max-width:400px;border-radius:14px;padding:36px;background:#fff;position:relative}
+.close{position:absolute;top:12px;right:14px;background:none;border:none;font-size:1.5rem;color:var(--muted);line-height:1}
+.card .logo{font-size:1.05rem;margin-bottom:24px}
+.card h1{font-size:1.6rem;font-weight:800;margin-bottom:6px;line-height:1.2;color:var(--navy)}
+.sub{margin-bottom:24px;font-size:.92rem;color:var(--muted)}
+form{display:flex;flex-direction:column;gap:16px}
+label{font-size:.82rem;font-weight:600;display:block;margin-bottom:6px}
+input{width:100%;padding:11px 13px;font-size:.95rem;font-family:inherit;border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:8px}
+input:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.field-error{color:var(--error);font-size:.78rem;margin-top:5px;min-height:16px}
+.primary{margin-top:8px;padding:13px;width:100%;font-size:.95rem;font-weight:600;border:none;border-radius:8px;background:var(--navy);color:#fff}
+.primary:hover{background:var(--blue-dark)}
+.switch{text-align:center;margin-top:22px;font-size:.85rem;color:var(--muted)}
+.linkbtn{background:none;border:none;color:var(--blue);font-size:inherit;font-weight:600;padding:0}
+.banner{font-size:.82rem;padding:10px 13px;border:1px solid #f0c2bd;background:#fdf1f0;border-radius:8px;color:var(--error);margin-bottom:16px;display:none}
+.banner.show{display:block}
+.banner.info{border-color:#c5d6f5;background:#eef4fe;color:var(--blue-dark)}
+.hint{font-size:.75rem;color:var(--muted);margin-top:20px}
+.verify-actions{display:flex;flex-direction:column;gap:12px;align-items:center;font-size:.85rem;color:var(--muted)}
 
 a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 
@@ -72,9 +93,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 @media(max-width:900px){
 header{padding:16px 20px}nav{display:none}
 .page-hero{padding:50px 20px 60px}.page-hero h1{font-size:2.2rem}
-.team{padding:60px 20px}.cta{padding:0 20px 60px}.cta-card{padding:32px 24px}
-footer{padding:40px 20px 24px}.footer-top{flex-direction:column}.footer-cols{gap:40px}
+.team{padding:60px 20px}
+footer{padding:40px 20px 24px}.footer-top{flex-direction:column}
 .footer-bottom{flex-direction:column;gap:10px;align-items:flex-start}
+.profile-btn .pname{display:none}.profile-btn{padding:4px}
 }
 @media(max-width:600px){.team-grid{grid-template-columns:1fr}}
 </style>
@@ -82,25 +104,37 @@ footer{padding:40px 20px 24px}.footer-top{flex-direction:column}.footer-cols{gap
 <body>
 
 <header>
-  <a href="index.html" class="logo"><span class="logo-mark"></span>DECA Cart</a>
-  <nav aria-label="Main">
-    <a href="missionHistory.html">Mission</a>
-    <a href="inventory.html">Inventory</a>
-    <a href="employee.html" class="active">Our Employees</a>
-    <a href="faq.html">FAQ</a>
-    <a href="calendar.html">Calendar</a>
-    <a href="credit.html">Credit</a>
-    <a href="trackerOrder.html">Track Order</a>
+  <a href="index.html" class="logo">
+    <span class="logo-deca">DECA<span class="diamond"></span>CART</span>
+  </a>
+  <nav class="nav" aria-label="Main">
+      <a href="missionHistory.html">Mission</a>
+      <a href="inventory.html">Inventory</a>
+      <a href="employee.html" class="active">Our Employees</a>
+      <a href="faq.html">FAQ</a>
+      <a href="calendar.html">Calendar</a>
+      <a href="credit.html">Credit</a>
+      <a href="trackerOrder.html">Track Order</a>
   </nav>
   <div class="header-actions">
-    <a href="#" class="cart-btn">🛒 Cart (0)</a>
-    <a href="index.html" class="login-btn">Log In</a>
+    <a href="inventory.html" class="cart-btn">🛒 Cart (0)</a>
+    <button class="login-btn" id="openLogin">Log In</button>
+    <div class="profile hidden" id="profileMenuWrap">
+      <button class="profile-btn" id="profileBtn" aria-haspopup="true" aria-expanded="false">
+        <span class="avatar" id="navAvatar"></span><span class="pname" id="navName"></span>
+      </button>
+      <div class="menu hidden" id="menu">
+        <div class="menu-head"><strong id="menuName"></strong><span id="menuEmail"></span></div>
+        <a href="index.html#account">My profile</a>
+        <button id="menuSignout">Sign out</button>
+      </div>
+    </div>
   </div>
 </header>
 
 <section class="page-hero">
   <span class="eyebrow">MEET THE TEAM</span>
-  <h1>The students behind <span>DECA Mart</span></h1>
+  <h1>The Students Behind <span>DECA Cart</span></h1>
   <p>Every product, price, and pickup is handled by DECA students. Get to know the people running your school store.</p>
 </section>
 
@@ -112,78 +146,76 @@ footer{padding:40px 20px 24px}.footer-top{flex-direction:column}.footer-cols{gap
   <div class="team-grid" id="teamGrid"></div>
 </section>
 
-
-
 <footer>
   <div class="footer-top">
     <div class="footer-brand">
-      <div class="logo"><span class="logo-mark"></span>DECA Cart</div>
-      <p>Connecting students with quality convenience. Shop our curated catalog built entirely by and for students.</p>
-    </div>
-    <div class="footer-cols">
-      <div class="footer-col"><h4>EXPLORE</h4><a href="inventory.html">All Products</a><a href="#">New Arrivals</a><a href="#">DECA Apparel</a></div>
-      <div class="footer-col"><h4>ABOUT US</h4><a href="missionHistory.html">Our Mission</a><a href="employee.html">Meet the Team</a><a href="#">Contact DECA</a></div>
+      <div class="logo"><span class="logo-deca">DECA<span class="diamond" style="width:8px;height:8px;"></span>MART</span></div>
+      <p>Connecting Lake Travis High School students with quality convenience and empowering future business leaders.</p>
     </div>
   </div>
   <div class="footer-bottom">
-    <span>© 2026 DECA Cart. All Rights Reserved. Prepared by local DECA High School Chapter.</span>
-    <span class="powered-by">Powered by DECA <span class="logo-mark"></span></span>
+    <span>© 2026 Lake Travis DECA Mart. All Rights Reserved. Lake Travis High School Chapter.</span>
   </div>
 </footer>
 
+<!-- Login modal -->
+<div class="overlay hidden" id="overlay">
+  <div class="card" role="dialog" aria-modal="true">
+    <button class="close" id="closeModal" aria-label="Close">×</button>
+    <div class="logo"><span class="logo-deca">DECA<span class="diamond" style="width:8px;height:8px;"></span>MART</span></div>
+
+    <div id="authView">
+      <h1 id="formTitle">Welcome back</h1>
+      <p class="sub" id="formSub">Sign in with your LTISD email to order from the Lake Travis DECA Mart counter.</p>
+      <div class="banner" id="banner"></div>
+      <form id="authForm" novalidate>
+        <div id="nameField" class="hidden">
+          <label for="name">Full name</label>
+          <input type="text" id="name" autocomplete="name" placeholder="Jane Smith">
+          <div class="field-error" id="nameErr"></div>
+        </div>
+        <div>
+          <label for="email">School email</label>
+          <input type="email" id="email" placeholder="you@ltisdschools.net" autocomplete="username">
+          <div class="field-error" id="emailErr"></div>
+        </div>
+        <div>
+          <label for="password">Password</label>
+          <input type="password" id="password" autocomplete="current-password">
+          <div class="field-error" id="passErr"></div>
+        </div>
+        <button type="submit" class="primary" id="submitBtn">Sign in</button>
+      </form>
+      <div class="switch"><span id="switchPrompt">No account yet?</span> <button type="button" class="linkbtn" id="switchBtn">Create one</button></div>
+      <p class="hint">Only @ltisdschools.net accounts are allowed.</p>
+    </div>
+
+    <div id="verifyView" class="hidden">
+      <h1>Verify your email</h1>
+      <p class="sub">We sent a verification link to <strong id="verifyEmail"></strong>. Click it, then press the button below. Check spam if you don't see it.</p>
+      <div class="banner" id="verifyBanner"></div>
+      <div class="verify-actions">
+        <button class="primary" id="checkVerifiedBtn" type="button">I've verified my email</button>
+        <div>Didn't get it? <button class="linkbtn" id="resendBtn" type="button">Resend email</button></div>
+        <button class="linkbtn" id="verifySignoutBtn" type="button">Use a different account</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
-/* =====================================================================
-   EDIT YOUR TEAM HERE — this is the only part you need to change.
-
-   Each employee is one block. To add a person, copy a block and paste it
-   in the list. To remove one, delete the block.
-
-   name   : full name
-   role   : job title shown under the name
-   bio    : a short paragraph about them
-   photo  : path to their picture, e.g. "images/employees/jane-smith.jpg"
-            Leave it as "" to show a clean initials placeholder instead.
-            Tip: use square photos (e.g. 800x800) so nothing gets cropped.
-   ===================================================================== */
 const EMPLOYEES = [
   {
     name: "Sonu Rao",
-    role: "Developer",
-    bio: "Replace this with a short bio. Share their grade, what they do for DECA Mart, and something fun, like a favorite snack from the store.",
-    photo: ""
+    role: "Scrum Master + Website Developer",
+    photo: "manu.png"
   },
   {
-    name: "Employee Name",
-    role: "Marketing Director",
-    bio: "Replace this with a short bio. Mention their DECA events, social media or design work, and what they love about the chapter.",
-    photo: ""
-  },
-  {
-    name: "Employee Name",
-    role: "Finance Lead",
-    bio: "Replace this with a short bio. Explain how they track sales, manage the budget, and help fund competition travel.",
-    photo: ""
-  },
-  {
-    name: "Employee Name",
-    role: "Inventory Coordinator",
-    bio: "Replace this with a short bio. Describe how they keep shelves stocked and make sure popular items never run out.",
-    photo: ""
-  },
-  {
-    name: "Employee Name",
-    role: "Customer Experience",
-    bio: "Replace this with a short bio. Talk about helping students at the counter and getting orders out fast.",
-    photo: ""
-  },
-  {
-    name: "Employee Name",
-    role: "Web Developer",
-    bio: "Replace this with a short bio. Share what they built for the DECA Cart site and the tools they like to use.",
-    photo: ""
+    name: "Manu Hajari",
+    role: "Project Manager + Website Developer",
+    photo: "sonu.png"
   }
 ];
-/* ===================== end of editable section ===================== */
 
 const grid = document.getElementById('teamGrid');
 
@@ -212,7 +244,7 @@ function makeCard(e) {
     img.src = e.photo;
     img.alt = 'Photo of ' + e.name;
     img.loading = 'lazy';
-    img.onerror = showInitials; // broken path falls back to initials
+    img.onerror = showInitials;
     photo.appendChild(img);
   } else {
     showInitials();
@@ -222,7 +254,7 @@ function makeCard(e) {
   body.className = 'emp-body';
   const h = document.createElement('h3'); h.textContent = e.name;
   const r = document.createElement('div'); r.className = 'emp-role'; r.textContent = e.role;
-  const b = document.createElement('p'); b.className = 'emp-bio'; b.textContent = e.bio;
+  const b = document.createElement('p'); b.className = 'emp-bio'; b.textContent = e.bio || '';
   body.append(h, r, b);
 
   card.append(photo, body);
@@ -231,6 +263,185 @@ function makeCard(e) {
 
 EMPLOYEES.forEach(e => grid.appendChild(makeCard(e)));
 </script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, updateProfile, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+const app = initializeApp({
+  apiKey: "AIzaSyCV0Hr4fyZTvIIUd1meLznJyaEkv761Nf0",
+  authDomain: "deca-online-store.firebaseapp.com",
+  projectId: "deca-online-store",
+  storageBucket: "deca-online-store.firebasestorage.app",
+  messagingSenderId: "542379553359",
+  appId: "1:542379553359:web:75e151454e06b6e10b303a",
+  measurementId: "G-3WJRVBBQ5D"
+});
+const auth = getAuth(app);
+
+const DOMAIN = 'ltisdschools.net';
+const isDistrict = e => (e || '').toLowerCase().split('@')[1] === DOMAIN;
+const $ = id => document.getElementById(id);
+
+let mode = 'login', pendingMsg = '';
+
+function displayName(u) {
+  if (u.displayName) return u.displayName;
+  return u.email.split('@')[0].split(/[._-]+/).filter(Boolean)
+    .map(w => w[0].toUpperCase() + w.slice(1)).join(' ');
+}
+function initials(n) {
+  const p = n.split(' ').filter(Boolean);
+  return ((p[0] || '?')[0] + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase();
+}
+function banner(el, msg, info) { el.textContent = msg; el.classList.toggle('info', !!info); el.classList.add('show'); }
+function clear(el) { el.textContent = ''; el.classList.remove('show', 'info'); }
+
+function openModal(view) {
+  $('overlay').classList.remove('hidden');
+  $('authView').classList.toggle('hidden', view !== 'auth');
+  $('verifyView').classList.toggle('hidden', view !== 'verify');
+  if (view === 'auth') $('email').focus();
+}
+function closeModal() { $('overlay').classList.add('hidden'); }
+
+function setMode(next) {
+  mode = next;
+  clear($('banner'));
+  ['nameErr', 'emailErr', 'passErr'].forEach(i => $(i).textContent = '');
+  $('authForm').reset();
+  const login = mode === 'login';
+  $('nameField').classList.toggle('hidden', login);
+  $('formTitle').textContent = login ? 'Welcome back' : 'Create an account';
+  $('formSub').textContent = login ? 'Sign in with your LTISD email to order from the DECA Mart counter.' : 'Use your @ltisdschools.net email and pick a password.';
+  $('submitBtn').textContent = login ? 'Sign in' : 'Create account';
+  $('switchPrompt').textContent = login ? 'No account yet?' : 'Already registered?';
+  $('switchBtn').textContent = login ? 'Create one' : 'Sign in';
+  $('password').setAttribute('autocomplete', login ? 'current-password' : 'new-password');
+}
+
+function friendlyError(err) {
+  switch (err && err.code) {
+    case 'auth/email-already-in-use': return 'That email is already registered. Try signing in instead.';
+    case 'auth/invalid-email': return 'Enter a valid email address.';
+    case 'auth/weak-password': return 'Password needs at least 6 characters.';
+    case 'auth/invalid-credential': case 'auth/wrong-password': case 'auth/user-not-found': return 'Email or password is incorrect.';
+    case 'auth/too-many-requests': return 'Too many attempts. Wait a moment and try again.';
+    default: return 'Something went wrong. Please try again.';
+  }
+}
+
+$('openLogin').onclick = () => { setMode('login'); openModal('auth'); };
+$('closeModal').onclick = closeModal;
+$('overlay').addEventListener('click', e => { if (e.target === $('overlay')) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); toggleMenu(false); } });
+$('switchBtn').onclick = () => setMode(mode === 'login' ? 'signup' : 'login');
+
+function toggleMenu(open) {
+  $('menu').classList.toggle('hidden', !open);
+  $('profileBtn').setAttribute('aria-expanded', open);
+}
+$('profileBtn').onclick = e => { e.stopPropagation(); toggleMenu($('menu').classList.contains('hidden')); };
+document.addEventListener('click', e => { if (!$('profileMenuWrap').contains(e.target)) toggleMenu(false); });
+['menuSignout', 'verifySignoutBtn'].forEach(id => $(id).onclick = () => { toggleMenu(false); signOut(auth); });
+
+$('authForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  clear($('banner'));
+  ['nameErr', 'emailErr', 'passErr'].forEach(i => $(i).textContent = '');
+  const name = $('name').value.trim();
+  const email = $('email').value.trim().toLowerCase();
+  const pass = $('password').value;
+  let ok = true;
+  if (mode === 'signup' && !name) { $('nameErr').textContent = 'Enter your name.'; ok = false; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('emailErr').textContent = 'Enter a valid email address.'; ok = false; }
+  else if (!isDistrict(email)) { $('emailErr').textContent = 'Use your @' + DOMAIN + ' email.'; ok = false; }
+  if (pass.length < 6) { $('passErr').textContent = 'Password needs at least 6 characters.'; ok = false; }
+  if (!ok) return;
+
+  $('submitBtn').disabled = true;
+  try {
+    if (mode === 'signup') {
+      const cred = await createUserWithEmailAndPassword(auth, email, pass);
+      await updateProfile(cred.user, { displayName: name });
+      await sendEmailVerification(cred.user);
+      renderAuth(cred.user);
+    } else {
+      await signInWithEmailAndPassword(auth, email, pass);
+    }
+  } catch (err) {
+    banner($('banner'), friendlyError(err));
+  } finally {
+    $('submitBtn').disabled = false;
+  }
+});
+
+$('checkVerifiedBtn').onclick = async () => {
+  clear($('verifyBanner'));
+  const user = auth.currentUser;
+  if (!user) return;
+  $('checkVerifiedBtn').disabled = true;
+  try {
+    await user.reload();
+    if (user.emailVerified) { await user.getIdToken(true); renderAuth(user); }
+    else banner($('verifyBanner'), 'Not verified yet. Click the link in the email first.');
+  } catch (err) {
+    banner($('verifyBanner'), friendlyError(err));
+  } finally {
+    $('checkVerifiedBtn').disabled = false;
+  }
+};
+
+$('resendBtn').onclick = async () => {
+  clear($('verifyBanner'));
+  const user = auth.currentUser;
+  if (!user) return;
+  $('resendBtn').disabled = true;
+  try { await sendEmailVerification(user); banner($('verifyBanner'), 'Verification email sent again.', true); }
+  catch (err) { banner($('verifyBanner'), friendlyError(err)); }
+  setTimeout(() => $('resendBtn').disabled = false, 30000);
+};
+
+function setSignedOutUI() {
+  $('openLogin').classList.remove('hidden');
+  $('profileMenuWrap').classList.add('hidden');
+}
+
+function renderAuth(user) {
+  window.decaCurrentUser = user;
+  if (!user) {
+    setSignedOutUI();
+    if (pendingMsg) { setMode('login'); openModal('auth'); banner($('banner'), pendingMsg); pendingMsg = ''; }
+    return;
+  }
+  if (!isDistrict(user.email)) {
+    pendingMsg = 'Only @' + DOMAIN + ' accounts can use DECA Mart.';
+    signOut(auth);
+    return;
+  }
+  if (!user.emailVerified) {
+    setSignedOutUI();
+    $('verifyEmail').textContent = user.email;
+    clear($('verifyBanner'));
+    openModal('verify');
+    return;
+  }
+
+  const name = displayName(user), first = name.split(' ')[0];
+  closeModal();
+  $('openLogin').classList.add('hidden');
+  $('profileMenuWrap').classList.remove('hidden');
+  $('navAvatar').textContent = initials(name);
+  $('navName').textContent = first;
+  $('menuName').textContent = name;
+  $('menuEmail').textContent = user.email;
+}
+
+onAuthStateChanged(auth, renderAuth);
+setMode('login');
+</script>
 <script src="cart.js"></script>
 </body>
 </html>
+
+```
