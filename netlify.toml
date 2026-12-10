@@ -1,0 +1,4 @@
+# The site's pages live in the "HTML pages" folder, so publish that folder.
+[build]
+  publish = "HTML pages"
+  command = ""
