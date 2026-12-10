@@ -269,9 +269,18 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 3.4rem;
       position: relative;
       border-bottom: 1px solid var(--border);
+    }
+    .product-thumb img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      padding: 12px;
+    }
+    .thumb-emoji {
+      font-size: 3.4rem;
+      line-height: 1;
     }
     .cat-tag {
       position: absolute;
@@ -569,8 +578,7 @@
       <button class="tab-btn active" data-category="All">All Items</button>
       <button class="tab-btn" data-category="Snacks">Snacks</button>
       <button class="tab-btn" data-category="Drinks">Drinks</button>
-      <!-- <button class="tab-btn" data-category="Supplies">School Supplies</button> -->
-      <!-- <button class="tab-btn" data-category="Apparel">LT Spirit Gear</button> -->
+      <button class="tab-btn" data-category="Candy">Candy</button>
     </div>
 
     <div class="search-sort">
@@ -586,7 +594,7 @@
 
   <!-- Product Grid -->
   <main class="inv-section">
-    <div class="results-meta" id="resultsMeta">Showing 12 items</div>
+    <div class="results-meta" id="resultsMeta">Showing 32 items</div>
     <div class="product-grid" id="productGrid"></div>
     <div class="empty-state hidden" id="emptyState">
       <h3>No matching items found</h3>
@@ -604,16 +612,12 @@
       <div class="logo">
         <span class="logo-deca">DECA<span class="diamond" style="width:8px;height:8px;"></span>MART</span>
       </div>
-      
+
       <h1 id="cartModalTitle">Your Cart</h1>
       <p class="sub">Review your items for campus pickup at the DECA counter.</p>
 
-      <!-- Cart Items Container -->
-      <div class="cart-items-list" id="cartItemsList">
-        <!-- Dynamically populated -->
-      </div>
+      <div class="cart-items-list" id="cartItemsList"></div>
 
-      <!-- Cart Summary / Footer -->
       <div class="cart-summary hidden" id="cartSummary">
         <div class="summary-row">
           <span>Subtotal</span>
@@ -626,7 +630,6 @@
         <button type="button" class="primary" id="checkoutBtn">Proceed to Pickup Order</button>
       </div>
 
-      <!-- Empty State -->
       <div class="empty-cart-state" id="emptyCartState">
         <span style="font-size: 2.5rem; display: block; margin-bottom: 8px;">🛒</span>
         <p>Your cart is empty.</p>
@@ -642,18 +645,8 @@
         <p>Connecting Lake Travis High School students with quality convenience and empowering future business leaders.</p>
       </div>
       <div class="footer-cols">
-        <div class="footer-col">
-          <!-- <h4>EXPLORE</h4>
-          <a href="inventory.html">All Products</a>
-          <a href="inventory.html">New Arrivals</a>
-          <a href="inventory.html">LT Spirit Gear</a> -->
-        </div>
-        <div class="footer-col">
-          <!-- <h4>ABOUT US</h4>
-          <a href="missionHistory.html">Our Mission</a>
-          <a href="employee.html">Meet the Team</a>
-          <a href="faq.html">Contact Chapter</a> -->
-        </div>
+        <div class="footer-col"></div>
+        <div class="footer-col"></div>
       </div>
     </div>
     <div class="footer-bottom">
@@ -709,47 +702,39 @@
   <!-- Inventory & Cart Logic -->
   <script>
     const INVENTORY = [
-      { id: 1, name: "Takis Fuego (1.2 oz)", category: "Snacks", price: 1.00, stock: 24, emoji: "🌶️", desc: "Rolled tortilla chips with intense chili pepper and lime flavor." },
-      { id: 2, name: "Cheddar Goldfish Bag", category: "Snacks", price: 1.00, stock: 18, emoji: "🧀", desc: "Baked snack crackers made with real cheddar cheese." },
-      { id: 3, name: "Chocolate Chip Muffin", category: "Snacks", price: 2.00, stock: 4, emoji: "🧁", desc: "Freshly stocked bakery-style chocolate chip muffin." },
-      { id: 4, name: "Gatorade Cool Blue (20 oz)", category: "Drinks", price: 2.00, stock: 15, emoji: "🥤", desc: "Chilled electrolyte sports drink to recharge between periods." },
-      { id: 5, name: "Sparkling Ice Black Raspberry", category: "Drinks", price: 2.00, stock: 11, emoji: "🫐", desc: "Zero-sugar sparkling mountain spring water with natural fruit flavor." },
-      { id: 6, name: "Purified Bottled Water", category: "Drinks", price: 1.00, stock: 36, emoji: "💧", desc: "Cold 16.9 fl oz purified drinking water." },
-      { id: 7, name: "Cup Noodles Ramen", category: "Snacks", price: 1.75, stock: 20, emoji: "🍜", desc: "Instant noodle soup cup ready with hot water." },
-      { id: 8, name: "Alani Nu Energy Drink (12 oz)", category: "Drinks", price: 4.00, stock: 14, emoji: "⚡", desc: "Sugar-free energy drink with 200mg of caffeine." },
-      { id: 9, name: "KitKat Bar", category: "Candy", price: 2.00, stock: 22, emoji: "🍫", desc: "Crisp wafer fingers covered in smooth milk chocolate." },
-      { id: 10, name: "Hershey's Milk Chocolate Bar", category: "Candy", price: 2.00, stock: 25, emoji: "🍫", desc: "Classic creamy milk chocolate bar." },
-      { id: 11, name: "Skittles Original", category: "Candy", price: 2.00, stock: 19, emoji: "🌈", desc: "Bite-sized chewy candies in assorted fruit flavors." },
-      { id: 12, name: "Nerds Gummy Clusters", category: "Candy", price: 2.00, stock: 16, emoji: "🍬", desc: "Crunchy, tangy Nerds surrounding a sweet gummy center." },
-      { id: 13, name: "Doritos Nacho Cheese", category: "Snacks", price: 1.00, stock: 28, emoji: "🔺", desc: "Crunchy tortilla chips packed with bold nacho cheese flavor." },
-      { id: 14, name: "Doritos Cool Ranch", category: "Snacks", price: 1.00, stock: 24, emoji: "💠", desc: "Crispy tortilla chips seasoned with zesty cool ranch." },
-      { id: 15, name: "Mint Chewing Gum", category: "Candy", price: 3.00, stock: 30, emoji: "🍃", desc: "Refreshing sugar-free mint gum pack." },
-      { id: 16, name: "Cheetos Crunchy", category: "Snacks", price: 3.00, stock: 21, emoji: "🧀", desc: "Crunchy corn puffs made with real cheddar cheese." },
-      { id: 17, name: "Flamin' Hot Cheetos", category: "Snacks", price: 3.00, stock: 26, emoji: "🔥", desc: "Crunchy cheese snacks with a spicy, fiery kick." },
-      { id: 18, name: "Starbucks Frappuccino (13.7 oz)", category: "Drinks", price: 3.50, stock: 12, emoji: "☕", desc: "Chilled creamy coffee drink in a glass bottle." },
-      { id: 19, name: "Arizona Iced Tea (23 oz)", category: "Drinks", price: 2.00, stock: 18, emoji: "🧋", desc: "Refreshing brewed iced tea with lemon or green tea flavor." },
-      { id: 20, name: "Sour Punch Straws", category: "Candy", price: 2.00, stock: 20, emoji: "🍭", desc: "Soft and chewy fruit-flavored straws coated in sour sugar." },
-      { id: 21, name: "Monster Energy (16 oz)", category: "Drinks", price: 4.00, stock: 15, emoji: "🔋", desc: "Carbonated energy drink for a strong caffeine boost." },
-      { id: 22, name: "Red Bull Energy Drink (8.4 oz)", category: "Drinks", price: 4.00, stock: 16, emoji: "🐂", desc: "Lightly carbonated energy drink to vitalize body and mind." },
-      { id: 23, name: "Snyder's Mini Pretzels", category: "Snacks", price: 1.00, stock: 22, emoji: "🥨", desc: "Crunchy, oven-baked bite-sized salted pretzels." },
-      { id: 24, name: "Lay's Classic Potato Chips", category: "Snacks", price: 1.00, stock: 25, emoji: "🥔", desc: "Crispy, lightly salted classic potato chips." },
-      { id: 25, name: "Popchips Sea Salt", category: "Snacks", price: 1.00, stock: 14, emoji: "🍿", desc: "Never-fried popped potato chips with a light crunch." },
-      { id: 26, name: "Twizzlers Strawberry Twists", category: "Candy", price: 2.00, stock: 19, emoji: "🍓", desc: "Chewy strawberry-flavored licorice twists." },
-      { id: 27, name: "Sour Patch Kids", category: "Candy", price: 2.00, stock: 23, emoji: "🍋", desc: "Soft fruit gummies that start sour and turn sweet." },
-      { id: 28, name: "Reese's Peanut Butter Cups", category: "Candy", price: 2.00, stock: 27, emoji: "🥜", desc: "Smooth peanut butter wrapped in rich milk chocolate." },
-      { id: 29, name: "M&M's Milk Chocolate", category: "Candy", price: 2.00, stock: 24, emoji: "🔵", desc: "Bite-sized milk chocolate candies in a colorful candy shell." },
-      { id: 30, name: "Peanut M&M's", category: "Candy", price: 2.00, stock: 20, emoji: "🟡", desc: "Roasted peanuts coated in milk chocolate and a crisp shell." },
-      { id: 31, name: "Crunch Bar", category: "Candy", price: 2.00, stock: 18, emoji: "🍫", desc: "Creamy milk chocolate packed with crisped rice." },
-      { id: 32, name: "Whoppers Malted Milk Balls", category: "Candy", price: 3.00, stock: 15, emoji: "🟤", desc: "Crunchy malted milk centers covered in chocolatey coating." }
+      { id: 1, name: "Takis Fuego (1.2 oz)", category: "Snacks", price: 1.00, stock: 24, emoji: "🌶️", img: "./taki.jpg", desc: "Rolled tortilla chips with intense chili pepper and lime flavor." },
+      { id: 2, name: "Cheddar Goldfish Bag", category: "Snacks", price: 1.00, stock: 18, emoji: "🧀", img: "./gold.jpeg", desc: "Baked snack crackers made with real cheddar cheese." },
+      { id: 3, name: "Chocolate Chip Muffin", category: "Snacks", price: 2.00, stock: 4, emoji: "🧁", img: "assets/inv/3-chocolate-chip-muffin.jpg", desc: "Freshly stocked bakery-style chocolate chip muffin." },
+      { id: 4, name: "Gatorade Cool Blue (20 oz)", category: "Drinks", price: 2.00, stock: 15, emoji: "🥤", img: "./gat.jpeg", desc: "Chilled electrolyte sports drink to recharge between periods." },
+      { id: 5, name: "Sparkling Ice Black Raspberry", category: "Drinks", price: 2.00, stock: 11, emoji: "🫐", img: "./br.jpeg", desc: "Zero-sugar sparkling mountain spring water with natural fruit flavor." },
+      { id: 6, name: "Purified Bottled Water", category: "Drinks", price: 1.00, stock: 36, emoji: "💧", img: "./smart.jpeg", desc: "Cold 16.9 fl oz purified drinking water." },
+      { id: 7, name: "Cup Noodles Ramen", category: "Snacks", price: 1.75, stock: 20, emoji: "🍜", img: "./maru.jpeg", desc: "Instant noodle soup cup ready with hot water." },
+      { id: 8, name: "Alani Nu Energy Drink (12 oz)", category: "Drinks", price: 4.00, stock: 14, emoji: "⚡", img: "./alani.jpeg", desc: "Sugar-free energy drink with 200mg of caffeine." },
+      { id: 9, name: "KitKat Bar", category: "Candy", price: 2.00, stock: 22, emoji: "🍫", img: "./kk.jpeg", desc: "Crisp wafer fingers covered in smooth milk chocolate." },
+      { id: 10, name: "Hershey's Milk Chocolate Bar", category: "Candy", price: 2.00, stock: 25, emoji: "🍫", img: "./hersheys.jpeg", desc: "Classic creamy milk chocolate bar." },
+      { id: 11, name: "Skittles Original", category: "Candy", price: 2.00, stock: 19, emoji: "🌈", img: "./skittles.jpeg", desc: "Bite-sized chewy candies in assorted fruit flavors." },
+      { id: 12, name: "Nerds Gummy Clusters", category: "Candy", price: 2.00, stock: 16, emoji: "🍬", img: "./nerds.jpeg", desc: "Crunchy, tangy Nerds surrounding a sweet gummy center." },
+      { id: 13, name: "Doritos Nacho Cheese", category: "Snacks", price: 1.00, stock: 28, emoji: "🔺", img: "assets/inv/13-doritos-nacho-cheese.jpg", desc: "Crunchy tortilla chips packed with bold nacho cheese flavor." },
+      { id: 14, name: "Doritos Cool Ranch", category: "Snacks", price: 1.00, stock: 24, emoji: "💠", img: "assets/inv/14-doritos-cool-ranch.jpg", desc: "Crispy tortilla chips seasoned with zesty cool ranch." },
+      { id: 15, name: "Mint Chewing Gum", category: "Candy", price: 3.00, stock: 30, emoji: "🍃", img: "assets/inv/15-mint-chewing-gum.jpg", desc: "Refreshing sugar-free mint gum pack." },
+      { id: 16, name: "Cheetos Crunchy", category: "Snacks", price: 3.00, stock: 21, emoji: "🧀", img: "assets/inv/16-cheetos-crunchy.jpg", desc: "Crunchy corn puffs made with real cheddar cheese." },
+      { id: 17, name: "Flamin' Hot Cheetos", category: "Snacks", price: 3.00, stock: 26, emoji: "🔥", img: "assets/inv/17-flamin-hot-cheetos.jpg", desc: "Crunchy cheese snacks with a spicy, fiery kick." },
+      { id: 18, name: "Starbucks Frappuccino (13.7 oz)", category: "Drinks", price: 3.50, stock: 12, emoji: "☕", img: "assets/inv/18-starbucks-frappuccino-13-7-oz.jpg", desc: "Chilled creamy coffee drink in a glass bottle." },
+      { id: 19, name: "Arizona Iced Tea (23 oz)", category: "Drinks", price: 2.00, stock: 18, emoji: "🧋", img: "assets/inv/19-arizona-iced-tea-23-oz.jpg", desc: "Refreshing brewed iced tea with lemon or green tea flavor." },
+      { id: 20, name: "Sour Punch Straws", category: "Candy", price: 2.00, stock: 20, emoji: "🍭", img: "assets/inv/20-sour-punch-straws.jpg", desc: "Soft and chewy fruit-flavored straws coated in sour sugar." },
+      { id: 21, name: "Monster Energy (16 oz)", category: "Drinks", price: 4.00, stock: 15, emoji: "🔋", img: "assets/inv/21-monster-energy-16-oz.jpg", desc: "Carbonated energy drink for a strong caffeine boost." },
+      { id: 22, name: "Red Bull Energy Drink (8.4 oz)", category: "Drinks", price: 4.00, stock: 16, emoji: "🐂", img: "assets/inv/22-red-bull-energy-drink-8-4-oz.jpg", desc: "Lightly carbonated energy drink to vitalize body and mind." },
+      { id: 23, name: "Snyder's Mini Pretzels", category: "Snacks", price: 1.00, stock: 22, emoji: "🥨", img: "assets/inv/23-snyders-mini-pretzels.jpg", desc: "Crunchy, oven-baked bite-sized salted pretzels." },
+      { id: 24, name: "Lay's Classic Potato Chips", category: "Snacks", price: 1.00, stock: 25, emoji: "🥔", img: "assets/inv/24-lays-classic-potato-chips.jpg", desc: "Crispy, lightly salted classic potato chips." },
+      { id: 25, name: "Popchips Sea Salt", category: "Snacks", price: 1.00, stock: 14, emoji: "🍿", img: "assets/inv/25-popchips-sea-salt.jpg", desc: "Never-fried popped potato chips with a light crunch." },
+      { id: 26, name: "Twizzlers Strawberry Twists", category: "Candy", price: 2.00, stock: 19, emoji: "🍓", img: "assets/inv/26-twizzlers-strawberry-twists.jpg", desc: "Chewy strawberry-flavored licorice twists." },
+      { id: 27, name: "Sour Patch Kids", category: "Candy", price: 2.00, stock: 23, emoji: "🍋", img: "assets/inv/27-sour-patch-kids.jpg", desc: "Soft fruit gummies that start sour and turn sweet." },
+      { id: 28, name: "Reese's Peanut Butter Cups", category: "Candy", price: 2.00, stock: 27, emoji: "🥜", img: "assets/inv/28-reeses-peanut-butter-cups.jpg", desc: "Smooth peanut butter wrapped in rich milk chocolate." },
+      { id: 29, name: "M&M's Milk Chocolate", category: "Candy", price: 2.00, stock: 24, emoji: "🔵", img: "assets/inv/29-mms-milk-chocolate.jpg", desc: "Bite-sized milk chocolate candies in a colorful candy shell." },
+      { id: 30, name: "Peanut M&M's", category: "Candy", price: 2.00, stock: 20, emoji: "🟡", img: "assets/inv/30-peanut-mms.jpg", desc: "Roasted peanuts coated in milk chocolate and a crisp shell." },
+      { id: 31, name: "Crunch Bar", category: "Candy", price: 2.00, stock: 18, emoji: "🍫", img: "assets/inv/31-crunch-bar.jpg", desc: "Creamy milk chocolate packed with crisped rice." },
+      { id: 32, name: "Whoppers Malted Milk Balls", category: "Candy", price: 3.00, stock: 15, emoji: "🟤", img: "assets/inv/32-whoppers-malted-milk-balls.jpg", desc: "Crunchy malted milk centers covered in chocolatey coating." }
     ];
-
-      // { id: 7, name: "Scantron 882-E Pack (2)", category: "Supplies", price: 1.00, stock: 40, emoji: "📝", desc: "Official 100-question testing forms ready for exam days." },
-      // { id: 8, name: "Ticonderoga #2 Pencils (4 ct)", category: "Supplies", price: 1.50, stock: 14, emoji: "✏️", desc: "Pre-sharpened cedar pencils with latex-free erasers." },
-      // { id: 9, name: "College-Ruled Spiral Notebook", category: "Supplies", price: 2.50, stock: 0, emoji: "📓", desc: "70-sheet single-subject spiral notebook in Cavalier Red or Navy." },
-      // { id: 10, name: "LT DECA Chapter Hoodie", category: "Apparel", price: 32.00, stock: 6, emoji: "🧥", desc: "Heavyweight fleece pullover featuring embroidered LT DECA diamond crest." },
-      // { id: 11, name: "Cavalier Spirit Crewneck Tee", category: "Apparel", price: 18.00, stock: 12, emoji: "👕", desc: "Soft 100% cotton tee in Lake Travis Red with gold screenprint." },
-      // { id: 12, name: "DECA Diamond Lanyard", category: "Apparel", price: 5.00, stock: 22, emoji: "🎗️", desc: "Woven breakaway lanyard with metal keyring and ID badge clip." }
-    
 
     let activeCategory = "All";
     let searchQuery = "";
@@ -762,6 +747,14 @@
     const cartCountEl = document.getElementById("cartCount");
     const toastEl = document.getElementById("toast");
     let toastTimer;
+
+    function escapeAttr(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
 
     function updateCartBadge() {
       const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
@@ -804,8 +797,11 @@
     function renderProducts() {
       let items = INVENTORY.filter(item => {
         const matchesCat = activeCategory === "All" || item.category === activeCategory;
-        const matchesSearch = item.name.toLowerCase().includes(searchQuery) ||
-                              item.desc.toLowerCase().includes(searchQuery);
+        const q = searchQuery.trim().toLowerCase();
+        const matchesSearch = !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.desc.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q);
         return matchesCat && matchesSearch;
       });
 
@@ -822,30 +818,38 @@
       }
 
       emptyEl.classList.add("hidden");
-      gridEl.innerHTML = items.map(item => `
-        <article class="product-card">
-          <div class="product-thumb">
-            <span class="cat-tag">${item.category}</span>
-            ${getStockBadge(item.stock)}
-            <span aria-hidden="true">${item.emoji}</span>
-          </div>
-          <div class="product-body">
-            <h2 class="product-title">${item.name}</h2>
-            <p class="product-desc">${item.desc}</p>
-            <div class="product-footer">
-              <span class="price">$${item.price.toFixed(2)}</span>
-              <button
-                type="button"
-                class="add-btn"
-                onclick="addToCart(${item.id})"
-                ${item.stock === 0 ? "disabled" : ""}
+      gridEl.innerHTML = items.map(item => {
+        const imgSrc = item.img || `assets/inv/${item.id}.jpg`;
+        return `
+          <article class="product-card">
+            <div class="product-thumb">
+              <span class="cat-tag">${escapeAttr(item.category)}</span>
+              ${getStockBadge(item.stock)}
+              <img
+                src="${escapeAttr(imgSrc)}"
+                alt="${escapeAttr(item.name)}"
+                loading="lazy"
+                onerror="this.replaceWith(Object.assign(document.createElement('span'), { className: 'thumb-emoji', textContent: ${JSON.stringify(item.emoji)} }))"
               >
-                ${item.stock === 0 ? "Sold Out" : "+ Add to Cart"}
-              </button>
             </div>
-          </div>
-        </article>
-      `).join("");
+            <div class="product-body">
+              <h2 class="product-title">${escapeAttr(item.name)}</h2>
+              <p class="product-desc">${escapeAttr(item.desc)}</p>
+              <div class="product-footer">
+                <span class="price">$${item.price.toFixed(2)}</span>
+                <button
+                  type="button"
+                  class="add-btn"
+                  ${item.stock === 0 ? "disabled" : ""}
+                  onclick="addToCart(${item.id})"
+                >
+                  ${item.stock === 0 ? "Sold Out" : "Add to Cart"}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
     }
 
     document.querySelectorAll(".tab-btn").forEach(btn => {
@@ -858,7 +862,7 @@
     });
 
     document.getElementById("searchInput").addEventListener("input", e => {
-      searchQuery = e.target.value.trim().toLowerCase();
+      searchQuery = e.target.value;
       renderProducts();
     });
 
@@ -867,298 +871,8 @@
       renderProducts();
     });
 
-    // --- Cart Modal Interaction Logic ---
-    const cartOverlay = document.getElementById("cartOverlay");
-    const cartBtn = document.getElementById("cartBtn");
-    const closeCart = document.getElementById("closeCart");
-    const cartItemsList = document.getElementById("cartItemsList");
-    const cartSummary = document.getElementById("cartSummary");
-    const emptyCartState = document.getElementById("emptyCartState");
-    const cartSubtotalEl = document.getElementById("cartSubtotal");
-    const cartTotalEl = document.getElementById("cartTotal");
-    const checkoutBtn = document.getElementById("checkoutBtn");
-
-    function openCartModal() {
-      renderCartModal();
-      cartOverlay.classList.remove("hidden");
-    }
-
-    function closeCartModal() {
-      cartOverlay.classList.add("hidden");
-    }
-
-    cartBtn.addEventListener("click", openCartModal);
-    closeCart.addEventListener("click", closeCartModal);
-    cartOverlay.addEventListener("click", e => {
-      if (e.target === cartOverlay) closeCartModal();
-    });
-    document.addEventListener("keydown", e => {
-      if (e.key === "Escape") closeCartModal();
-    });
-
-    function updateItemQty(productId, delta) {
-      const cartItem = cart.find(c => c.id === productId);
-      const product = INVENTORY.find(p => p.id === productId);
-      if (!cartItem || !product) return;
-
-      const newQty = cartItem.qty + delta;
-      if (newQty <= 0) {
-        removeFromCart(productId);
-        return;
-      }
-      if (newQty > product.stock) {
-        showToast(`Only ${product.stock} left in stock!`);
-        return;
-      }
-
-      cartItem.qty = newQty;
-      localStorage.setItem("deca_cart", JSON.stringify(cart));
-      updateCartBadge();
-      renderCartModal();
-    }
-
-    function removeFromCart(productId) {
-      cart = cart.filter(c => c.id !== productId);
-      localStorage.setItem("deca_cart", JSON.stringify(cart));
-      updateCartBadge();
-      renderCartModal();
-      showToast("Item removed from cart");
-    }
-
-    function renderCartModal() {
-      if (cart.length === 0) {
-        cartItemsList.innerHTML = "";
-        cartSummary.classList.add("hidden");
-        emptyCartState.classList.remove("hidden");
-        return;
-      }
-
-      emptyCartState.classList.add("hidden");
-      cartSummary.classList.remove("hidden");
-
-      let subtotal = 0;
-      cartItemsList.innerHTML = cart.map(item => {
-        const product = INVENTORY.find(p => p.id === item.id);
-        const maxStock = product ? product.stock : item.qty;
-        const itemTotal = item.price * item.qty;
-        subtotal += itemTotal;
-
-        return `
-          <div class="cart-item-row">
-            <div class="cart-item-info">
-              <div class="cart-item-title">${item.name}</div>
-              <div class="cart-item-price">$${item.price.toFixed(2)} each</div>
-            </div>
-            <div class="cart-item-controls">
-              <button type="button" class="qty-btn" onclick="updateItemQty(${item.id}, -1)">-</button>
-              <span class="cart-item-qty">${item.qty}</span>
-              <button type="button" class="qty-btn" onclick="updateItemQty(${item.id}, 1)" ${item.qty >= maxStock ? 'disabled' : ''}>+</button>
-              <button type="button" class="linkbtn delete-item-btn" onclick="removeFromCart(${item.id})" title="Remove item">🗑️</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      cartSubtotalEl.textContent = `$${subtotal.toFixed(2)}`;
-      cartTotalEl.textContent = `$${subtotal.toFixed(2)}`;
-    }
-
-    checkoutBtn.addEventListener("click", () => {
-      const user = auth.currentUser;
-      if (!user) {
-        closeCartModal();
-        document.getElementById("openLogin").click();
-        showToast("Please sign in with your school account to complete your order.");
-        return;
-      }
-      showToast("Order submitted! Head to the DECA counter to pick up.");
-      cart = [];
-      localStorage.removeItem("deca_cart");
-      updateCartBadge();
-      closeCartModal();
-    });
-
     updateCartBadge();
     renderProducts();
-  </script>
-
-  <!-- Firebase Auth Logic (Exact match to index.html) -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, updateProfile, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-
-    const app = initializeApp({
-      apiKey: "AIzaSyCV0Hr4fyZTvIIUd1meLznJyaEkv761Nf0",
-      authDomain: "deca-online-store.firebaseapp.com",
-      projectId: "deca-online-store",
-      storageBucket: "deca-online-store.firebasestorage.app",
-      messagingSenderId: "542379553359",
-      appId: "1:542379553359:web:75e151454e06b6e10b303a",
-      measurementId: "G-3WJRVBBQ5D"
-    });
-    const auth = getAuth(app);
-
-    const DOMAIN = 'ltisdschools.net';
-    const isDistrict = e => (e || '').toLowerCase().split('@')[1] === DOMAIN;
-    const $ = id => document.getElementById(id);
-
-    let mode = 'login', pendingMsg = '';
-
-    function displayName(u) {
-      if (u.displayName) return u.displayName;
-      return u.email.split('@')[0].split(/[._-]+/).filter(Boolean)
-        .map(w => w[0].toUpperCase() + w.slice(1)).join(' ');
-    }
-    function initials(n) {
-      const p = n.split(' ').filter(Boolean);
-      return ((p[0] || '?')[0] + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase();
-    }
-    function banner(el, msg, info) { el.textContent = msg; el.classList.toggle('info', !!info); el.classList.add('show'); }
-    function clear(el) { el.textContent = ''; el.classList.remove('show', 'info'); }
-
-    function openModal(view) {
-      $('overlay').classList.remove('hidden');
-      $('authView').classList.toggle('hidden', view !== 'auth');
-      $('verifyView').classList.toggle('hidden', view !== 'verify');
-      if (view === 'auth') $('email').focus();
-    }
-    function closeModal() { $('overlay').classList.add('hidden'); }
-
-    function setMode(next) {
-      mode = next;
-      clear($('banner'));
-      ['nameErr', 'emailErr', 'passErr'].forEach(i => $(i).textContent = '');
-      $('authForm').reset();
-      const login = mode === 'login';
-      $('nameField').classList.toggle('hidden', login);
-      $('formTitle').textContent = login ? 'Welcome back' : 'Create an account';
-      $('formSub').textContent = login ? 'Sign in with your LTISD email to order from the DECA Mart counter.' : 'Use your @ltisdschools.net email and pick a password.';
-      $('submitBtn').textContent = login ? 'Sign in' : 'Create account';
-      $('switchPrompt').textContent = login ? 'No account yet?' : 'Already registered?';
-      $('switchBtn').textContent = login ? 'Create one' : 'Sign in';
-      $('password').setAttribute('autocomplete', login ? 'current-password' : 'new-password');
-    }
-
-    function friendlyError(err) {
-      switch (err && err.code) {
-        case 'auth/email-already-in-use': return 'That email is already registered. Try signing in instead.';
-        case 'auth/invalid-email': return 'Enter a valid email address.';
-        case 'auth/weak-password': return 'Password needs at least 6 characters.';
-        case 'auth/invalid-credential': case 'auth/wrong-password': case 'auth/user-not-found': return 'Email or password is incorrect.';
-        case 'auth/too-many-requests': return 'Too many attempts. Wait a moment and try again.';
-        default: return 'Something went wrong. Please try again.';
-      }
-    }
-
-    $('openLogin').onclick = () => { setMode('login'); openModal('auth'); };
-    $('closeModal').onclick = closeModal;
-    $('overlay').addEventListener('click', e => { if (e.target === $('overlay')) closeModal(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); toggleMenu(false); } });
-    $('switchBtn').onclick = () => setMode(mode === 'login' ? 'signup' : 'login');
-
-    function toggleMenu(open) {
-      $('menu').classList.toggle('hidden', !open);
-      $('profileBtn').setAttribute('aria-expanded', open);
-    }
-    $('profileBtn').onclick = e => { e.stopPropagation(); toggleMenu($('menu').classList.contains('hidden')); };
-    document.addEventListener('click', e => { if (!$('profileMenuWrap').contains(e.target)) toggleMenu(false); });
-    $('menu').querySelector('a').addEventListener('click', () => toggleMenu(false));
-    ['menuSignout', 'verifySignoutBtn'].forEach(id => $(id).onclick = () => { toggleMenu(false); signOut(auth); });
-
-    $('authForm').addEventListener('submit', async e => {
-      e.preventDefault();
-      clear($('banner'));
-      ['nameErr', 'emailErr', 'passErr'].forEach(i => $(i).textContent = '');
-      const name = $('name').value.trim();
-      const email = $('email').value.trim().toLowerCase();
-      const pass = $('password').value;
-      let ok = true;
-      if (mode === 'signup' && !name) { $('nameErr').textContent = 'Enter your name.'; ok = false; }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('emailErr').textContent = 'Enter a valid email address.'; ok = false; }
-      else if (!isDistrict(email)) { $('emailErr').textContent = 'Use your @' + DOMAIN + ' email.'; ok = false; }
-      if (pass.length < 6) { $('passErr').textContent = 'Password needs at least 6 characters.'; ok = false; }
-      if (!ok) return;
-
-      $('submitBtn').disabled = true;
-      try {
-        if (mode === 'signup') {
-          const cred = await createUserWithEmailAndPassword(auth, email, pass);
-          await updateProfile(cred.user, { displayName: name });
-          await sendEmailVerification(cred.user);
-          render(cred.user);
-        } else {
-          await signInWithEmailAndPassword(auth, email, pass);
-        }
-      } catch (err) {
-        banner($('banner'), friendlyError(err));
-      } finally {
-        $('submitBtn').disabled = false;
-      }
-    });
-
-    $('checkVerifiedBtn').onclick = async () => {
-      clear($('verifyBanner'));
-      const user = auth.currentUser;
-      if (!user) return;
-      $('checkVerifiedBtn').disabled = true;
-      try {
-        await user.reload();
-        if (user.emailVerified) { await user.getIdToken(true); render(user); }
-        else banner($('verifyBanner'), 'Not verified yet. Click the link in the email first.');
-      } catch (err) {
-        banner($('verifyBanner'), friendlyError(err));
-      } finally {
-        $('checkVerifiedBtn').disabled = false;
-      }
-    };
-
-    $('resendBtn').onclick = async () => {
-      clear($('verifyBanner'));
-      const user = auth.currentUser;
-      if (!user) return;
-      $('resendBtn').disabled = true;
-      try { await sendEmailVerification(user); banner($('verifyBanner'), 'Verification email sent again.', true); }
-      catch (err) { banner($('verifyBanner'), friendlyError(err)); }
-      setTimeout(() => $('resendBtn').disabled = false, 30000);
-    };
-
-    function setSignedOutUI() {
-      $('openLogin').classList.remove('hidden');
-      $('profileMenuWrap').classList.add('hidden');
-    }
-
-    function render(user) {
-      window.decaCurrentUser = user;
-      if (!user) {
-        setSignedOutUI();
-        if (pendingMsg) { setMode('login'); openModal('auth'); banner($('banner'), pendingMsg); pendingMsg = ''; }
-        return;
-      }
-      if (!isDistrict(user.email)) {
-        pendingMsg = 'Only @' + DOMAIN + ' accounts can use DECA Mart.';
-        signOut(auth);
-        return;
-      }
-      if (!user.emailVerified) {
-        setSignedOutUI();
-        $('verifyEmail').textContent = user.email;
-        clear($('verifyBanner'));
-        openModal('verify');
-        return;
-      }
-
-      const name = displayName(user), first = name.split(' ')[0];
-      closeModal();
-      $('openLogin').classList.add('hidden');
-      $('profileMenuWrap').classList.remove('hidden');
-      $('navAvatar').textContent = initials(name);
-      $('navName').textContent = first;
-      $('menuName').textContent = name;
-      $('menuEmail').textContent = user.email;
-    }
-
-    onAuthStateChanged(auth, render);
-    setMode('login');
   </script>
 </body>
 </html>
